@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Volume2, VolumeX, Sparkles, Heart, Play, Pause, X, Stars, Moon, Sun, Flower2, Gift, Camera, Music2, Mail, ChevronRight } from "lucide-react";
 import "./styles.css";
 
@@ -236,9 +236,33 @@ function Final() {
   </section>;
 }
 
+
+function OpeningExperience() {
+  const [entered,setEntered]=useState(false);
+  const [spark,setSpark]=useState(false);
+  useEffect(()=>{if(entered){document.body.classList.add("experience-entered");return()=>document.body.classList.remove("experience-entered")}},[entered]);
+  return <AnimatePresence>
+    {!entered&&<motion.div className="opening-screen" initial={{opacity:1}} exit={{opacity:0,scale:1.025,filter:"blur(12px)"}} transition={{duration:1.05,ease:[.7,0,.2,1]}}>
+      <div className="opening-grain"/><div className="opening-orbit opening-orbit-a"/><div className="opening-orbit opening-orbit-b"/>
+      <div className="opening-stars">{Array.from({length:38},(_,i)=><i key={i} style={{left:((i*43)%97)+"%",top:((i*67)%94)+"%",animationDelay:(i%9)*-.4+"s"}}/>)}</div>
+      <motion.div className="opening-copy" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:1.1,delay:.25}}>
+        <span className="opening-overline">A PRIVATE LITTLE UNIVERSE</span>
+        <div className="opening-emblem"><span/><Sparkles size={20}/><span/></div>
+        <p className="opening-pretitle">THIS MOMENT IS FOR</p>
+        <h1>Prachi<span>.</span></h1>
+        <p className="opening-date">DECEMBER THIRD · A DAY TO CELEBRATE YOU</p>
+        <p className="opening-description">A few wishes, a little music, and a universe<br className="desktop-only"/> of things worth remembering.</p>
+        <button className="opening-enter" onClick={()=>{setSpark(true);setTimeout(()=>setEntered(true),260)}}>ENTER YOUR UNIVERSE <ArrowUpRight size={15}/></button>
+        <span className="opening-footnote">MADE WITH CARE · MADE JUST FOR YOU</span>
+      </motion.div>
+      {spark&&<motion.div className="opening-flash" initial={{opacity:0,scale:.2}} animate={{opacity:1,scale:3}} transition={{duration:.35}}/>}
+    </motion.div>}
+  </AnimatePresence>;
+}
+
 function App() {
   useEffect(()=>{document.body.classList.add("ready");return()=>document.body.classList.remove("ready")},[]);
-  return <><Ambient/><Header/><main><Hero/><Story/><Interlude/><Memories/><Wishes/><Letter/><CreativeKeepsakes/><BirthdayCake/><Final/></main><footer className="site-footer"><span>© A SMALL UNIVERSE FOR PRACHI</span><a href="#home">BACK TO THE BEGINNING <ArrowUpRight size={12}/></a></footer></>;
+  return <><OpeningExperience/><Ambient/><Header/><main><Hero/><Story/><Interlude/><Memories/><Wishes/><Letter/><CreativeKeepsakes/><BirthdayCake/><Final/></main><footer className="site-footer"><span>© A SMALL UNIVERSE FOR PRACHI</span><a href="#home">BACK TO THE BEGINNING <ArrowUpRight size={12}/></a></footer></>;
 }
 
 createRoot(document.getElementById("root")).render(<React.StrictMode><App/></React.StrictMode>);
