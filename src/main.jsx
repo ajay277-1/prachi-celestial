@@ -121,6 +121,15 @@ function Wishes() {
 
 function Letter() {
   const [open,setOpen]=useState(false);
+  const fullText = "I hope this birthday gives you a hundred little reasons to feel happy — the kind of happiness that stays even after the candles go out.\\n\\nKeep being curious, keep choosing what makes your heart feel alive, and never make yourself smaller to fit into a world that has so much room for you.\\n\\nMay the year ahead be kind, exciting, full of new memories, and unmistakably yours.";
+  const [typed,setTyped]=useState("");
+  useEffect(()=>{
+    if(!open)return;
+    setTyped("");
+    let i=0;
+    const timer=setInterval(()=>{i++;setTyped(fullText.slice(0,i));if(i>=fullText.length)clearInterval(timer)},24);
+    return()=>clearInterval(timer);
+  },[open]);
   return <section className="letter-section section-pad" id="letter">
     <div className="section-index"><span>04</span><i/></div>
     <Reveal className="letter-heading"><p className="eyebrow">SOMETHING FROM THE HEART</p><h2>And one thing<br/>I wanted to <em>tell you.</em></h2></Reveal>
@@ -128,9 +137,93 @@ function Letter() {
       <div className="letter-decoration"><div className="letter-stamp"><Flower2 size={24}/><span>FOR YOU</span></div><div className="letter-date">03 / 12</div></div>
       <div className="letter-paper">
         <div className="paper-topline"><span>A LITTLE LETTER</span><span>JUST FOR PRACHI</span></div>
-        {!open?<><p className="letter-teaser">Some words are better opened slowly.</p><button className="open-letter" onClick={()=>setOpen(true)}>Open your letter <ArrowUpRight size={16}/></button></>:<motion.div className="letter-body" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}}><p>Dear Prachi,</p><p>I hope this birthday gives you a hundred little reasons to feel happy — the kind of happiness that stays even after the candles go out.</p><p>Keep being curious, keep choosing what makes your heart feel alive, and never make yourself smaller to fit into a world that has so much room for you.</p><p>May the year ahead be kind, exciting, full of new memories, and unmistakably yours.</p><p className="letter-signoff">Wishing you the loveliest birthday,<br/><em>Always cheering for you.</em></p></motion.div>}
+        {!open?<><p className="letter-teaser">Some words are better opened slowly.</p><button className="open-letter" onClick={()=>setOpen(true)}>Open your letter <ArrowUpRight size={16}/></button></>:<div className="letter-body typewriter-body"><p>Dear Prachi,</p><p className="typed-copy">{typed}<span className="type-caret">|</span></p><p className="letter-signoff">Wishing you the loveliest birthday,<br/><em>Always cheering for you.</em></p></div>}
       </div>
     </Reveal>
+  </section>;
+}
+
+function CreativeKeepsakes() {
+  const [videoUrl,setVideoUrl]=useState("");
+  const [audioUrl,setAudioUrl]=useState("");
+  const [videoName,setVideoName]=useState("");
+  const [audioName,setAudioName]=useState("");
+  useEffect(()=>()=>{if(videoUrl)URL.revokeObjectURL(videoUrl);if(audioUrl)URL.revokeObjectURL(audioUrl)},[videoUrl,audioUrl]);
+  return <>
+    <section className="creator-section section-pad" id="your-film">
+      <div className="section-index"><span>05</span><i/></div>
+      <Reveal className="section-title"><p className="eyebrow">A MEMORY IN MOTION</p><h2>Your little <em>birthday film.</em></h2><p>A place for the video you are going to make for her. Upload it here when it is ready.</p></Reveal>
+      <div className="creator-frame video-frame">
+        {videoUrl?<video className="uploaded-video" src={videoUrl} controls playsInline/>:<div className="upload-placeholder"><div className="upload-orbit"><Camera size={27}/></div><span className="eyebrow">THE PREMIERE</span><h3>A story only you could make.</h3><p>Your edited birthday video will live right here.</p><label className="upload-button">Add your video <ArrowUpRight size={15}/><input type="file" accept="video/*" onChange={e=>{const f=e.target.files?.[0];if(f){setVideoUrl(URL.createObjectURL(f));setVideoName(f.name)}}}/></label></div>}
+        {videoUrl&&<div className="media-caption"><span>{videoName}</span><button onClick={()=>{URL.revokeObjectURL(videoUrl);setVideoUrl("");setVideoName("")}}>Replace video</button></div>}
+      </div>
+    </section>
+    <section className="creator-section song-section section-pad" id="your-song">
+      <div className="section-index"><span>06</span><i/></div>
+      <Reveal className="section-title"><p className="eyebrow">A SOUNDTRACK FOR HER DAY</p><h2>A song made <em>with feeling.</em></h2><p>When your original song is ready, add the audio here. It will have its own little listening room.</p></Reveal>
+      <div className="song-card">
+        <div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div>
+        <div className="song-details"><span className="eyebrow">AN ORIGINAL, JUST FOR PRACHI</span><h3>{audioName||"The song is still being written."}</h3><p>A melody to keep long after today.</p>
+          {audioUrl?<audio className="audio-player" src={audioUrl} controls/>:<label className="upload-button">Add your song <Music2 size={15}/><input type="file" accept="audio/*" onChange={e=>{const f=e.target.files?.[0];if(f){setAudioUrl(URL.createObjectURL(f));setAudioName(f.name)}}}/></label>}
+          {audioUrl&&<button className="replace-audio" onClick={()=>{URL.revokeObjectURL(audioUrl);setAudioUrl("");setAudioName("")}}>Replace audio</button>}
+        </div>
+      </div>
+    </section>
+  </>;
+}
+
+function BirthdayCake() {
+  const [mic,setMic]=useState("off");
+  const [blown,setBlown]=useState(false);
+  const [error,setError]=useState("");
+  const streamRef=React.useRef(null);
+  const audioRef=React.useRef(null);
+  const frameRef=React.useRef(null);
+  const blowTimer=React.useRef(null);
+  useEffect(()=>()=>{if(frameRef.current)cancelAnimationFrame(frameRef.current);if(blowTimer.current)clearTimeout(blowTimer.current);streamRef.current?.getTracks().forEach(t=>t.stop());audioRef.current?.close()},[]);
+  const stopMic=()=>{if(frameRef.current)cancelAnimationFrame(frameRef.current);streamRef.current?.getTracks().forEach(t=>t.stop());audioRef.current?.close();streamRef.current=null;audioRef.current=null;setMic("off")};
+  const startMic=async()=>{
+    setError("");
+    if(!navigator.mediaDevices?.getUserMedia){setError("Mic access is not available in this browser. You can use the tap-to-blow option.");return}
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      streamRef.current=stream;
+      const ctx=new (window.AudioContext||window.webkitAudioContext)();
+      audioRef.current=ctx;
+      const analyser=ctx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.72;
+      ctx.createMediaStreamSource(stream).connect(analyser);
+      const data=new Uint8Array(analyser.fftSize);
+      setMic("listening");
+      let loudFrames=0;
+      const listen=()=>{
+        analyser.getByteTimeDomainData(data);
+        let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}
+        const rms=Math.sqrt(sum/data.length);
+        if(rms>.105){loudFrames++;}else{loudFrames=Math.max(0,loudFrames-1)}
+        if(loudFrames>9){setBlown(true);setMic("done");stopMic();return}
+        frameRef.current=requestAnimationFrame(listen);
+      };
+      frameRef.current=requestAnimationFrame(listen);
+    }catch(e){setError("Microphone permission nahi mili. Browser settings se mic allow karo, ya tap-to-blow use karo.");setMic("off")}
+  };
+  const manualBlow=()=>{setBlown(true);stopMic()};
+  const relight=()=>{setBlown(false);setError("");};
+  return <section className="cake-section section-pad" id="cake">
+    <div className="section-index"><span>07</span><i/></div>
+    <Reveal className="section-title"><p className="eyebrow">ONE LAST LITTLE TRADITION</p><h2>Make a wish.<br/><em>Blow the candles.</em></h2><p>Take a breath, think of something beautiful, and blow towards your microphone.</p></Reveal>
+    <div className={"cake-stage "+(blown?"cake-blown":"")}>
+      <div className="cake-sparkles"><i/><i/><i/><i/><i/></div>
+      <div className="cake-candles"><div className="candle"><span className="flame"/></div><div className="candle candle-mid"><span className="flame"/></div><div className="candle"><span className="flame"/></div></div>
+      <div className="cake-top"/>
+      <div className="cake-body"><div className="cake-icing"/><div className="cake-drip d1"/><div className="cake-drip d2"/><div className="cake-drip d3"/><div className="cake-drip d4"/><div className="cake-decoration">P</div></div>
+      <div className="cake-plate"/>
+      {blown&&<motion.div className="wish-reveal" initial={{opacity:0,y:12,scale:.9}} animate={{opacity:1,y:0,scale:1}}><Sparkles size={22}/><span>May your wish find its way to you.</span></motion.div>}
+    </div>
+    <div className="cake-controls">
+      {!blown?<><button className="cake-primary" onClick={startMic}><Volume2 size={16}/>{mic==="listening"?"Listening… blow now":"Enable microphone"}</button><button className="cake-secondary" onClick={manualBlow}>Tap to blow instead</button></>:<button className="cake-primary" onClick={relight}><Sparkles size={16}/>Light the candles again</button>}
+      {error&&<p className="mic-error">{error}</p>}
+      <p className="mic-hint">{blown?"Your wish has been sent into the universe.":mic==="listening"?"Microphone is listening for a steady puff of air.":"Microphone permission is only used for this candle moment."}</p>
+    </div>
   </section>;
 }
 
@@ -145,7 +238,7 @@ function Final() {
 
 function App() {
   useEffect(()=>{document.body.classList.add("ready");return()=>document.body.classList.remove("ready")},[]);
-  return <><Ambient/><Header/><main><Hero/><Story/><Interlude/><Memories/><Wishes/><Letter/><Final/></main><footer className="site-footer"><span>© A SMALL UNIVERSE FOR PRACHI</span><a href="#home">BACK TO THE BEGINNING <ArrowUpRight size={12}/></a></footer></>;
+  return <><Ambient/><Header/><main><Hero/><Story/><Interlude/><Memories/><Wishes/><Letter/><CreativeKeepsakes/><BirthdayCake/><Final/></main><footer className="site-footer"><span>© A SMALL UNIVERSE FOR PRACHI</span><a href="#home">BACK TO THE BEGINNING <ArrowUpRight size={12}/></a></footer></>;
 }
 
 createRoot(document.getElementById("root")).render(<React.StrictMode><App/></React.StrictMode>);
