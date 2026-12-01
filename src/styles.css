@@ -303,7 +303,7 @@ main{width:100%;max-width:100%;overflow-x:clip}
 .atelier-finish button{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid rgba(221,187,151,.4);border-radius:30px;background:transparent;color:#e5c8aa;font-size:7px;letter-spacing:.17em;cursor:pointer;transition:background .25s,transform .25s}
 .atelier-finish button:hover{background:rgba(221,187,151,.1);transform:translateY(-2px)}
 .atelier-confetti{position:absolute;inset:4% 3% 22%;z-index:5;pointer-events:none;overflow:hidden}
-.atelier-confetti i{position:absolute;left:calc((var(--i)*17 + 8)% 100%);top:calc((var(--i)*29 + 3)% 100%);width:5px;height:8px;background:#e8c39d;opacity:0;border-radius:5px;animation:petalDrift 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.17s)}
+.atelier-confetti i{position:absolute;width:5px;height:8px;background:#e8c39d;opacity:0;border-radius:5px;animation:petalDrift 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.17s)}
 .atelier-confetti i:nth-child(3n){background:#c78ea5}
 .atelier-confetti i:nth-child(3n + 1){width:4px;height:6px;background:#f1d9cc}
 @keyframes atelierBreath{from{transform:scale(.92);opacity:.65}to{transform:scale(1.12);opacity:1}}
