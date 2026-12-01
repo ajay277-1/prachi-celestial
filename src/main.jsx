@@ -5,10 +5,10 @@ import { ArrowDown, ArrowUpRight, Volume2, VolumeX, Sparkles, Heart, Play, Pause
 import "./styles.css";
 
 const photos = [
-  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-then-01.webp", title:"The little beginnings", note:"A school-day photograph from the early chapters — a reminder that every lovely story starts somewhere." , alt:"Prachi as a young school student in uniform" },
-  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-then-02.webp", title:"A younger, quieter chapter", note:"A tiny snapshot from years ago, holding the kind of memory that becomes more special with time.", alt:"Prachi in a pink childhood outfit" },
-  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-now-01.webp", title:"Golden-hour grace", note:"That warm light, the beautiful traditional outfit, and a moment that deserves its own little frame.", alt:"Prachi in a yellow traditional outfit" },
-  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-now-02.webp", title:"Her own kind of confidence", note:"A candid little moment — effortless, graceful, and completely her own.", alt:"Prachi in a black top and beige trousers" }
+  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-then-01.webp", title:"The little beginnings", note:"Little Prachi, all dressed up for school. Those school days must have been fun!" , alt:"Prachi as a young school student in uniform" },
+  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-then-02.webp", title:"A younger, quieter chapter", note:"Such a cute little picture. Childhood really has its own kind of charm.", alt:"Prachi in a pink childhood outfit" },
+  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-now-01.webp", title:"Golden-hour grace", note:"That beautiful yellow outfit and the way you carry it. This picture has such a lovely vibe.", alt:"Prachi in a yellow traditional outfit" },
+  { src:"https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-now-02.webp", title:"Her own kind of confidence", note:"Just Prachi being Prachi. Simple, stylish, and effortlessly pretty.", alt:"Prachi in a black top and beige trousers" }
 ];
 
 const wishes = [
