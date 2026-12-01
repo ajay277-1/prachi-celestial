@@ -230,7 +230,7 @@ function Letter() {
   },[open]);
   return <section className="letter-section section-pad" id="letter">
     <div className="section-index"><span>04</span><i/></div>
-    <Reveal className="letter-heading"><p className="eyebrow">SOMETHING FROM THE HEART</p><h2>And one thing<br/>I wanted to <em>tell you.</em></h2></Reveal>
+    <Reveal className="letter-heading"><p className="eyebrow">SOMETHING FROM THE KIDNEY</p><h2>And one thing<br/>I wanted to <em>tell you.</em></h2></Reveal>
     <Reveal className="letter-layout" delay={.12}>
       <div className="letter-decoration"><div className="letter-stamp"><Flower2 size={24}/><span>FOR YOU</span></div><div className="letter-date">03 / 12</div></div>
       <div className="letter-paper">
