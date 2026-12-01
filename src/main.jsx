@@ -382,6 +382,7 @@ function CreativeKeepsakes() {
         .birthday-player-foot{font-size:5px;letter-spacing:.12em}
       }
       @media(prefers-reduced-motion:reduce){.birthday-record,.birthday-wave.is-playing i{animation:none!important}}
+.birthday-audio-source{display:none!important}
 `}</style>
     <section className="creator-section section-pad" id="your-film">
       <div className="section-index"><span>05</span><i/></div>
@@ -405,10 +406,19 @@ function CreativeKeepsakes() {
         <div className="clip-poster-note"><i/> YOUR BIRTHDAY SURPRISE IS ONE TAP AWAY <i/></div>
       </div>
     </section>
+
     <div className={"clip-modal"+(videoOpen?" is-open":"")} role="dialog" aria-modal={videoOpen?"true":"false"} aria-hidden={!videoOpen} onClick={e=>{if(e.target===e.currentTarget)closeVideo()}}>
       <div className="clip-modal-inner">
         <div className="clip-modal-top"><span>PRACHI · A LITTLE VIDEO EDIT</span><button className="clip-close" type="button" onClick={closeVideo} aria-label="Close video"><X size={18}/></button></div>
-            <section className="creator-section song-section section-pad" id="your-song">
+        <div className="clip-video-shell">
+          <video ref={videoRef} className="clip-video" src="https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-birthday-film.mp4" controls playsInline preload="metadata" poster={poster} onError={()=>setMediaError(true)} onCanPlay={()=>setMediaError(false)}>Your browser does not support video playback.</video>
+          {mediaError&&<div className="clip-media-error"><Play size={24}/><b>Video file not found yet</b><span>The video could not be loaded. Check your internet connection and make sure prachi-birthday-film.mp4 is uploaded in the repository.</span></div>}
+        </div>
+        {playbackBlocked&&!mediaError&&<p className="clip-play-hint">Tap the play button below to start the video. Sound is on.</p>}
+        <span className="clip-modal-foot">VERTICAL VIDEO · SOUND INCLUDED</span>
+      </div>
+    </div>
+    <section className="creator-section song-section section-pad" id="your-song">
       <div className="section-index"><span>06</span><i/></div>
       <Reveal className="section-title">
         <p className="eyebrow">A LITTLE BIRTHDAY TUNE</p>
@@ -450,7 +460,7 @@ function CreativeKeepsakes() {
           </div>
         </div>
         <div className="birthday-player-foot"><span>PRESS PLAY & ENJOY</span><span>♫ &nbsp; A LITTLE BIRTHDAY SURPRISE</span></div>
-        <audio ref={audioRef} src={base+"media/prachi-original-song.mp3"} preload="metadata"
+        <audio className="birthday-audio-source" ref={audioRef} src={base+"media/prachi-original-song.mp3"} preload="metadata"
           onLoadedMetadata={e=>{setDuration(e.currentTarget.duration||0);setAudioReady(true);setAudioError(false)}}
           onDurationChange={e=>setDuration(e.currentTarget.duration||0)}
           onTimeUpdate={e=>setElapsed(e.currentTarget.currentTime||0)}
@@ -459,16 +469,10 @@ function CreativeKeepsakes() {
           onEnded={()=>{setPlaying(false);setElapsed(0)}}
           onError={()=>{setAudioError(true);setAudioReady(false);setPlaying(false)}}/>
       </div>
-    </section>oot">VERTICAL VIDEO · SOUND INCLUDED</span>
-      </div>
-    </div>
-    <section className="creator-section song-section section-pad" id="your-song">
-      <div className="section-index"><span>06</span><i/></div>
-      <Reveal className="section-title"><p className="eyebrow">A LITTLE BIRTHDAY SOUNDTRACK</p><h2>A little song <em>for your day.</em></h2><p>Just a small birthday surprise to add a little music to your day.</p></Reveal>
-      <div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">A BIRTHDAY TRACK FOR PRACHI</span><h3>A little birthday tune.</h3><p>Turn up the volume and enjoy!</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div>
     </section>
   </>;
 }
+
 function BirthdayCake() {
   const [mic,setMic]=useState("off");
   const [blown,setBlown]=useState(false);
