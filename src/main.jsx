@@ -501,13 +501,14 @@ function BirthdayCake() {
   const stopMic=()=>{if(frameRef.current)cancelAnimationFrame(frameRef.current);streamRef.current?.getTracks().forEach(t=>t.stop());audioRef.current?.close();streamRef.current=null;audioRef.current=null;setMic("off")};
   const startMic=async()=>{
     setError("");
-    if(!navigator.mediaDevices?.getUserMedia){setError("Mic access is not available in this browser. You can use the tap-to-blow option.");return}
+    if(!navigator.mediaDevices?.getUserMedia){setError("Microphone access is not supported here. Please open this page in Chrome and allow microphone access.");return}
     try{
       const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
       streamRef.current=stream;
       const ctx=new (window.AudioContext||window.webkitAudioContext)();
       audioRef.current=ctx;
-      const analyser=ctx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.72;
+      if(ctx.state==="suspended")await ctx.resume();
+      const analyser=ctx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.58;
       ctx.createMediaStreamSource(stream).connect(analyser);
       const data=new Uint8Array(analyser.fftSize);
       setMic("listening");
@@ -516,18 +517,17 @@ function BirthdayCake() {
         analyser.getByteTimeDomainData(data);
         let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}
         const rms=Math.sqrt(sum/data.length);
-        if(rms>.105){loudFrames++;}else{loudFrames=Math.max(0,loudFrames-1)}
-        if(loudFrames>9){setBlown(true);setMic("done");stopMic();return}
+        if(rms>.075){loudFrames++;}else{loudFrames=Math.max(0,loudFrames-2)}
+        if(loudFrames>7){setBlown(true);setMic("done");stopMic();return}
         frameRef.current=requestAnimationFrame(listen);
       };
       frameRef.current=requestAnimationFrame(listen);
-    }catch(e){setError("Microphone permission nahi mili. Browser settings se mic allow karo, ya tap-to-blow use karo.");setMic("off")}
+    }catch(e){setError("Please allow microphone access in your browser, then tap “Blow on the candles” again.");setMic("off")}
   };
-  const manualBlow=()=>{setBlown(true);stopMic()};
-  const relight=()=>{setBlown(false);setError("");};
+  const relight=()=>{setBlown(false);setError("");setMic("off");};
   return <section className="cake-section section-pad" id="cake">
     <div className="section-index"><span>07</span><i/></div>
-    <Reveal className="section-title"><p className="eyebrow">ONE LAST LITTLE TRADITION</p><h2>Make a wish.<br/><em>Blow the candles.</em></h2><p>Take a breath, think of something beautiful, and blow towards your microphone.</p></Reveal>
+    <Reveal className="section-title"><p className="eyebrow">ONE LAST LITTLE TRADITION</p><h2>Make a wish.<br/><em>Blow out the candles.</em></h2><p>Take a breath, make a wish, and blow gently to put out the candles.</p></Reveal>
     <div className={"cake-stage "+(blown?"cake-blown":"")}>
       <div className="cake-sparkles"><i/><i/><i/><i/><i/></div>
       <div className="cake-candles"><div className="candle"><span className="flame"/></div><div className="candle candle-mid"><span className="flame"/></div><div className="candle"><span className="flame"/></div></div>
@@ -537,9 +537,10 @@ function BirthdayCake() {
       {blown&&<motion.div className="wish-reveal" initial={{opacity:0,y:12,scale:.9}} animate={{opacity:1,y:0,scale:1}}><Sparkles size={22}/><span>May your wish find its way to you.</span></motion.div>}
     </div>
     <div className="cake-controls">
-      {!blown?<><button className="cake-primary" onClick={startMic}><Volume2 size={16}/>{mic==="listening"?"Listening… blow now":"Enable microphone"}</button><button className="cake-secondary" onClick={manualBlow}>Tap to blow instead</button></>:<button className="cake-primary" onClick={relight}><Sparkles size={16}/>Light the candles again</button>}
+      {!blown?<button className="cake-primary" onClick={startMic} disabled={mic==="listening"}><Volume2 size={16}/>{mic==="listening"?"Listening — blow now":"Blow on the candles"}</button>:<button className="cake-primary" onClick={relight}><Sparkles size={16}/>Light the candles again</button>}
       {error&&<p className="mic-error">{error}</p>}
-      <p className="mic-hint">{blown?"Your wish has been sent into the universe.":mic==="listening"?"Microphone is listening for a steady puff of air.":"Microphone permission is only used for this candle moment."}</p>
+      {!blown&&mic==="listening"&&<p className="mic-hint">Blow gently towards your phone to put out the flames.</p>}
+      {blown&&<p className="mic-hint">Your wish has been sent into the universe.</p>}
     </div>
   </section>;
 }
