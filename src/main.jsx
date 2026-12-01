@@ -81,14 +81,9 @@ function Hero() {
 }
 
 function Story() {
-  return <section className="story section-pad" id="story">
-    <div className="section-index"><span>01</span><i/></div>
-    <Reveal className="story-heading"><p className="eyebrow">A NOTE FROM THE UNIVERSE</p><h2>Some people make<br/>the ordinary feel <em>extraordinary.</em></h2></Reveal>
-    <div className="story-grid">
-      <Reveal className="story-art" delay={.1}><div className="art-frame"><div className="art-sun"/><div className="art-horizon"/><div className="art-caption">A softer kind of magic</div><div className="art-number">03 <small> / XII</small></div></div><div className="art-side-note">A new orbit begins<br/>around the sun.</div></Reveal>
-      <Reveal className="story-copy" delay={.2}><span className="quote-mark">“</span><p>Today is a reminder that the world became a little brighter the day you arrived in it.</p><p>So here's a small pause in the middle of everything — just to celebrate you, the person you are, and all the beautiful things still waiting to find you.</p><div className="signature-line"><span/> WITH THE WARMEST WISHES</div></Reveal>
-    </div>
-  </section>;
+ const [active,setActive]=useState(-1);
+ const moments=[{n:"01",name:"The little things",line:"A smile that changes the mood of an entire day.",detail:"Some magic quietly makes everything feel lighter."},{n:"02",name:"The brave things",line:"Every new beginning you choose for yourself.",detail:"May you keep surprising yourself with how far your courage can take you."},{n:"03",name:"The almost-missed things",line:"The tiny details that make a day yours.",detail:"A favourite song, an unexpected laugh, a sky worth stopping for."},{n:"04",name:"The yet-to-come things",line:"All the beautiful chapters still waiting.",detail:"Your story is still unfolding. The best pages are still ahead."}];
+ return <section className="story section-pad" id="story"><div className="section-index"><span>01</span><i/></div><Reveal className="story-heading"><p className="eyebrow">A NOTE FROM THE UNIVERSE</p><h2>Some people make<br/>the ordinary feel <em>extraordinary.</em></h2><p className="story-intro">Not everything beautiful needs a grand moment. Sometimes, it is hidden in the little things.</p></Reveal><div className="magic-experience"><div className="magic-sky"><div className="magic-sun"/><div className="magic-orbit orbit-a"/><div className="magic-orbit orbit-b"/>{moments.map((m,i)=><button key={m.n} className={"magic-star star-"+i+(active===i?" active":"")} onClick={()=>setActive(active===i?-1:i)} aria-label={"Reveal "+m.name}><span>{m.n}</span></button>)}<div className="magic-sky-label">FOUR LITTLE CONSTELLATIONS · TAP TO DISCOVER</div></div><div className="magic-reveal" aria-live="polite">{active<0?<><span className="eyebrow">A LITTLE UNIVERSE OF HER OWN</span><h3>Find the hidden <em>bright spots.</em></h3><p>There are four little things waiting for you here.</p></>:<><span className="eyebrow">CONSTELLATION {moments[active].n}</span><h3>{moments[active].name}</h3><p>{moments[active].line}</p><small>{moments[active].detail}</small></>}</div></div></section>;
 }
 
 function Interlude() {
@@ -143,34 +138,7 @@ function Letter() {
   </section>;
 }
 
-function CreativeKeepsakes() {
-  const [videoUrl,setVideoUrl]=useState("");
-  const [audioUrl,setAudioUrl]=useState("");
-  const [videoName,setVideoName]=useState("");
-  const [audioName,setAudioName]=useState("");
-  useEffect(()=>()=>{if(videoUrl)URL.revokeObjectURL(videoUrl);if(audioUrl)URL.revokeObjectURL(audioUrl)},[videoUrl,audioUrl]);
-  return <>
-    <section className="creator-section section-pad" id="your-film">
-      <div className="section-index"><span>05</span><i/></div>
-      <Reveal className="section-title"><p className="eyebrow">A MEMORY IN MOTION</p><h2>Your little <em>birthday film.</em></h2><p>A place for the video you are going to make for her. Upload it here when it is ready.</p></Reveal>
-      <div className="creator-frame video-frame">
-        {videoUrl?<video className="uploaded-video" src={videoUrl} controls playsInline/>:<div className="upload-placeholder"><div className="upload-orbit"><Camera size={27}/></div><span className="eyebrow">THE PREMIERE</span><h3>A story only you could make.</h3><p>Your edited birthday video will live right here.</p><label className="upload-button">Add your video <ArrowUpRight size={15}/><input type="file" accept="video/*" onChange={e=>{const f=e.target.files?.[0];if(f){setVideoUrl(URL.createObjectURL(f));setVideoName(f.name)}}}/></label></div>}
-        {videoUrl&&<div className="media-caption"><span>{videoName}</span><button onClick={()=>{URL.revokeObjectURL(videoUrl);setVideoUrl("");setVideoName("")}}>Replace video</button></div>}
-      </div>
-    </section>
-    <section className="creator-section song-section section-pad" id="your-song">
-      <div className="section-index"><span>06</span><i/></div>
-      <Reveal className="section-title"><p className="eyebrow">A SOUNDTRACK FOR HER DAY</p><h2>A song made <em>with feeling.</em></h2><p>When your original song is ready, add the audio here. It will have its own little listening room.</p></Reveal>
-      <div className="song-card">
-        <div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div>
-        <div className="song-details"><span className="eyebrow">AN ORIGINAL, JUST FOR PRACHI</span><h3>{audioName||"The song is still being written."}</h3><p>A melody to keep long after today.</p>
-          {audioUrl?<audio className="audio-player" src={audioUrl} controls/>:<label className="upload-button">Add your song <Music2 size={15}/><input type="file" accept="audio/*" onChange={e=>{const f=e.target.files?.[0];if(f){setAudioUrl(URL.createObjectURL(f));setAudioName(f.name)}}}/></label>}
-          {audioUrl&&<button className="replace-audio" onClick={()=>{URL.revokeObjectURL(audioUrl);setAudioUrl("");setAudioName("")}}>Replace audio</button>}
-        </div>
-      </div>
-    </section>
-  </>;
-}
+function CreativeKeepsakes() { const base=import.meta.env.BASE_URL; return <><section className="creator-section section-pad" id="your-film"><div className="section-index"><span>05</span><i/></div><Reveal className="section-title"><p className="eyebrow">A MEMORY IN MOTION</p><h2>Your little <em>birthday film.</em></h2><p>A little film, made with care. Press play and let the memories do the talking.</p></Reveal><div className="creator-frame video-frame cinematic-player"><video className="uploaded-video" src={base+"media/prachi-birthday-film.mp4"} controls playsInline preload="metadata" poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85">Your browser does not support video playback.</video><div className="player-caption"><span className="eyebrow">THE PREMIERE</span><span>A STORY MADE ONLY FOR YOU</span></div></div></section><section className="creator-section song-section section-pad" id="your-song"><div className="section-index"><span>06</span><i/></div><Reveal className="section-title"><p className="eyebrow">A SOUNDTRACK FOR HER DAY</p><h2>A song made <em>with feeling.</em></h2><p>Not just a song. A little piece of this day, saved in sound.</p></Reveal><div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">AN ORIGINAL, JUST FOR PRACHI</span><h3>A melody for your next chapter.</h3><p>Put your headphones on. This one's yours.</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div></section></>; }
 
 function BirthdayCake() {
   const [mic,setMic]=useState("off");
