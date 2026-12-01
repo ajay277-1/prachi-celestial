@@ -472,11 +472,11 @@ function CreativeKeepsakes() {
               </button>
               <span className="birthday-sound-note"><Volume2 size={16}/> SOUND ON</span>
             </div>
-            {audioError&&<p className="birthday-audio-error">Song file abhi website par nahi mila. MP3 ko <code>public/media/prachi-original-song.mp3</code> par upload karna hoga.</p>}
+            {audioError&&<p className="birthday-audio-error">Song load nahi ho paaya. Page refresh karke dobara try karo.</p>}
           </div>
         </div>
         <div className="birthday-player-foot"><span>PRESS PLAY & ENJOY</span><span>♫ &nbsp; A LITTLE BIRTHDAY SURPRISE</span></div>
-        <audio className="birthday-audio-source" ref={audioRef} src={base+"media/prachi-original-song.mp3"} preload="metadata"
+        <audio className="birthday-audio-source" ref={audioRef} src={base+"prachi-original-song.mp3"} preload="metadata"
           onLoadedMetadata={e=>{setDuration(e.currentTarget.duration||0);setAudioReady(true);setAudioError(false)}}
           onDurationChange={e=>setDuration(e.currentTarget.duration||0)}
           onTimeUpdate={e=>setElapsed(e.currentTarget.currentTime||0)}
