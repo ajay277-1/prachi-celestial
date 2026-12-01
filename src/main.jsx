@@ -64,6 +64,9 @@ function Hero() {
   return <section className="hero" id="home">
     <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
     <div className="hero-moon"><span/></div>
+    <motion.div className="hero-floral-ornament" aria-hidden="true" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:1.05,duration:1.2}}>
+      <FlowerArt type="rose" size={72}/><FlowerArt type="lily" size={86}/><FlowerArt type="tulip" size={66}/>
+    </motion.div>
     <div className="hero-content">
       <motion.div className="eyebrow" initial={{opacity:0,letterSpacing:"0.45em"}} animate={{opacity:1,letterSpacing:"0.28em"}} transition={{duration:1.2}}><span/> A DAY WRITTEN IN THE STARS <span/></motion.div>
       <motion.p className="hero-kicker" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.2}}>A little universe, made just for</motion.p>
@@ -85,12 +88,21 @@ function FlowerArt({type,size=72}) {
   const petals=type==="daisy"?10:type==="rose"?9:6;
   return <svg className={"flower-art flower-art-"+type} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
     <defs>
-      <radialGradient id={"petal-"+type+"-"+uid} cx="35%" cy="28%"><stop offset="0%" stopColor={type==="daisy"?"#fff4e6":type==="rose"?"#f7c5c7":"#f9d5cf"}/><stop offset="100%" stopColor={type==="daisy"?"#d8aeb5":type==="rose"?"#a96a83":"#bd7c91"}/></radialGradient>
+      <radialGradient id={"petal-"+type+"-"+uid} cx="35%" cy="28%">
+        <stop offset="0%" stopColor={type==="daisy"?"#fff4e6":type==="rose"?"#f7c5c7":type==="lily"?"#fffaf0":"#f9d5cf"}/>
+        <stop offset="100%" stopColor={type==="daisy"?"#d8aeb5":type==="rose"?"#a96a83":type==="lily"?"#d5a8a1":"#bd7c91"}/>
+      </radialGradient>
       <radialGradient id={"heart-"+type+"-"+uid} cx="35%" cy="30%"><stop offset="0%" stopColor="#ffe5ae"/><stop offset="100%" stopColor="#bd805d"/></radialGradient>
     </defs>
-    {type==="tulip"?<><path d="M50 78 C33 65 20 43 34 19 C41 31 46 28 50 8 C55 28 61 31 67 19 C81 43 67 65 50 78Z" fill={"url(#petal-tulip-"+uid+")"} stroke="#e4b8b0" strokeWidth="1.2"/><path d="M50 73 C44 54 45 34 50 12 C55 35 57 54 50 73Z" fill="#f6d1c2" opacity=".42"/></>:Array.from({length:petals},(_,i)=><ellipse key={i} cx="50" cy={type==="rose"?25:23} rx={type==="rose"?12:8} ry={type==="rose"?23:17} transform={"rotate("+(i*360/petals)+" 50 50)"} fill={"url(#petal-"+type+"-"+uid+")"} stroke={type==="daisy"?"#f0d7d0":"#e8b9b6"} strokeWidth=".8"/>)}
+    {type==="lily"?<>
+      {Array.from({length:6},(_,i)=><path key={i} d="M50 57 C35 43 27 18 50 4 C73 18 65 43 50 57Z" transform={"rotate("+(i*60)+" 50 50)"} fill={"url(#petal-"+type+"-"+uid+")"} stroke="#d9b8a9" strokeWidth="1.1"/>)}
+      <path d="M50 49 L50 28 M50 49 L37 34 M50 49 L63 34" stroke="#a78357" strokeWidth="2" strokeLinecap="round"/><circle cx="50" cy="49" r="4" fill="#c69a55"/>
+    </>:type==="tulip"?<>
+      <path d="M50 78 C33 65 20 43 34 19 C41 31 46 28 50 8 C55 28 61 31 67 19 C81 43 67 65 50 78Z" fill={"url(#petal-tulip-"+uid+")"} stroke="#e4b8b0" strokeWidth="1.2"/>
+      <path d="M50 73 C44 54 45 34 50 12 C55 35 57 54 50 73Z" fill="#f6d1c2" opacity=".42"/>
+    </>:Array.from({length:petals},(_,i)=><ellipse key={i} cx="50" cy={type==="rose"?25:23} rx={type==="rose"?12:8} ry={type==="rose"?23:17} transform={"rotate("+(i*360/petals)+" 50 50)"} fill={"url(#petal-"+type+"-"+uid+")"} stroke={type==="daisy"?"#f0d7d0":"#e8b9b6"} strokeWidth=".8"/>)}
     {type==="rose"&&<><circle cx="50" cy="50" r="17" fill="#bd7b8d"/><path d="M50 36 C64 38 65 53 54 59 C44 65 34 56 40 47 C45 40 56 43 56 50 C56 55 50 57 47 53" fill="none" stroke="#f4c3bb" strokeWidth="5" strokeLinecap="round"/></>}
-    {type==="daisy"&&<circle cx="50" cy="50" r="10" fill={"url(#heart-daisy-"+uid+")"} stroke="#f3d89d" strokeWidth="1"/>}
+    {type==="daisy"&&<circle cx="50" cy="50" r="10" fill={"url(#heart-"+type+"-"+uid+")"} stroke="#f3d89d" strokeWidth="1"/>}
     {type==="tulip"&&<path d="M50 35 C54 42 55 48 50 55 C45 48 46 42 50 35Z" fill="#f6e0cf" opacity=".48"/>}
   </svg>;
 }
@@ -99,7 +111,10 @@ function FlowerGlyph({type,x,y,index}) {
   const petals=type==="daisy"?10:type==="rose"?9:0;
   return <g transform={"translate("+x+" "+y+")"}>
     <g className="atelier-flower" style={{"--flower-index":index}}>
-      {type==="tulip"?<>
+      {type==="lily"?<>
+        {Array.from({length:6},(_,i)=><path key={i} d="M0 5 C-15 -8 -18 -29 0 -44 C18 -29 15 -8 0 5Z" transform={"rotate("+(i*60)+")"} fill="url(#atelierLily)" stroke="#d9b8a9" strokeWidth="1.1"/>)}
+        <path d="M0 0 L0 -19 M0 0 L-12 -14 M0 0 L12 -14" stroke="#a78357" strokeWidth="1.8" strokeLinecap="round"/><circle cy="0" r="3.2" fill="#c69a55"/>
+      </>:type==="tulip"?<>
         <path d="M0 31 C-20 16 -22 -8 -10 -29 C-6 -17 -2 -23 0 -42 C4 -23 8 -18 12 -29 C25 -6 19 17 0 31Z" fill="url(#atelierTulip)" stroke="#e3b2b0" strokeWidth="1.2"/>
         <path d="M0 27 C-3 9 -2 -16 0 -37 C4 -12 7 12 0 27Z" fill="#ffe3d8" opacity=".42"/>
       </>:<>
@@ -115,7 +130,7 @@ function Story() {
   const [complete,setComplete]=useState(false);
   const flowerTypes=[
     {id:"rose",name:"Velvet rose",note:"Soft & timeless"},
-    {id:"daisy",name:"Morning daisy",note:"Bright & carefree"},
+    {id:"lily",name:"Ivory lily",note:"Soft & graceful"},
     {id:"tulip",name:"Blush tulip",note:"A fresh beginning"}
   ];
   // All flower heads, stems, leaves and vase share this exact SVG coordinate system.
@@ -147,6 +162,7 @@ function Story() {
             <radialGradient id="atelierRose" cx="35%" cy="28%"><stop offset="0" stopColor="#f7c5c7"/><stop offset="1" stopColor="#a96a83"/></radialGradient>
             <radialGradient id="atelierDaisy" cx="35%" cy="28%"><stop offset="0" stopColor="#fff4e6"/><stop offset="1" stopColor="#d8aeb5"/></radialGradient>
             <radialGradient id="atelierTulip" cx="35%" cy="28%"><stop offset="0" stopColor="#f9d5cf"/><stop offset="1" stopColor="#bd7c91"/></radialGradient>
+            <radialGradient id="atelierLily" cx="35%" cy="28%"><stop offset="0" stopColor="#fffaf0"/><stop offset="1" stopColor="#d5a8a1"/></radialGradient>
             <radialGradient id="atelierHeart" cx="35%" cy="30%"><stop offset="0" stopColor="#ffe5ae"/><stop offset="1" stopColor="#bd805d"/></radialGradient>
           </defs>
           {blooms.map((type,i)=>{
