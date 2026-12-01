@@ -249,7 +249,6 @@ function CreativeKeepsakes() {
   const [mediaError,setMediaError]=useState(false);
   const poster="https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-now-01.webp";
   const openVideo=()=>{
-    setMediaError(false);
     setPlaybackBlocked(false);
     setVideoOpen(true);
     const player=videoRef.current;
