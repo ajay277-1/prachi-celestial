@@ -52,7 +52,7 @@ function Header() {
     <a className="brand" href="#home"><span className="brand-mark"><Stars size={15}/></span><span>FOR PRACHI</span></a>
     <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X size={18}/>:<span className="menu-lines"/>}</button>
     <nav className={open?"nav-links open":"nav-links"} onClick={()=>setOpen(false)}>
-      <a href="#story">The feeling</a><a href="#memories">Keepsakes</a><a href="#letter">A little note</a>
+      <a href="#story">The bouquet</a><a href="#memories">Keepsakes</a><a href="#letter">A little note</a>
       <a className="nav-cta" href="#final">Make a wish <ArrowUpRight size={14}/></a>
     </nav>
   </header>;
@@ -147,7 +147,7 @@ function Story() {
     <Reveal className="story-heading">
       <p className="eyebrow">THE LITTLE FLOWER ATELIER</p>
       <h2>A bouquet, <em>made by you.</em></h2>
-      <p className="story-intro">Choose the flowers that feel like you. Watch them come together, one bloom at a time.</p>
+      <p className="story-intro">Roses, lilies and tulips — her favourites. Pick five blooms and put together a little bouquet.</p>
     </Reveal>
     <div className={"atelier-shell"+(complete?" atelier-complete":"")}>
       <div className="atelier-topline"><span>FLORAL STUDIO · NO. 03</span><span>{String(blooms.length).padStart(2,"0")} / 05 BLOOMS</span></div>
@@ -197,7 +197,7 @@ function Story() {
           </button>)}
         </div>
         <AnimatePresence mode="wait">
-          {complete?<motion.div className="atelier-finish" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}><span className="eyebrow">A ONE-OF-A-KIND ARRANGEMENT</span><h3>Made with a little <em>extra love.</em></h3><p>Five blooms, chosen and arranged by you. This one is yours.</p><button onClick={reset}>MAKE ANOTHER BOUQUET <ArrowUpRight size={14}/></button></motion.div>
+          {complete?<motion.div className="atelier-finish" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}><span className="eyebrow">A ONE-OF-A-KIND ARRANGEMENT</span><h3>A bouquet of <em>your favourites.</em></h3><p>Five little blooms, arranged just the way you like.</p><button onClick={reset}>MAKE ANOTHER BOUQUET <ArrowUpRight size={14}/></button></motion.div>
           :<div className="atelier-count">{5-blooms.length} {5-blooms.length===1?"more bloom":"more blooms"} to complete your bouquet</div>}
         </AnimatePresence>
       </div>
