@@ -219,7 +219,7 @@ function Wishes() {
 
 function Letter() {
   const [open,setOpen]=useState(false);
-  const fullText = "I hope this birthday gives you a hundred little reasons to feel happy — the kind of happiness that stays even after the candles go out.\\n\\nKeep being curious, keep choosing what makes your heart feel alive, and never make yourself smaller to fit into a world that has so much room for you.\\n\\nMay the year ahead be kind, exciting, full of new memories, and unmistakably yours.";
+  const fullText = "Happy Birthday Prachi!!\n\nI'm really glad we became friends. From playing games together to doing random bakwas, I genuinely enjoy all those little moments with u. I know I'm a bit weird sometimes hehe and I'm sorry I never really come to meet u, it's just that I get shy for some reason lol.\n\nI honestly hope our friendship stays just the way it is pure, comfortable and full of random bakwas. Never stop being the person you are. Stay happy, keep smiling and enjoy ur day to the fullest. U deserve the best!";
   const [typed,setTyped]=useState("");
   useEffect(()=>{
     if(!open)return;
@@ -235,7 +235,7 @@ function Letter() {
       <div className="letter-decoration"><div className="letter-stamp"><Flower2 size={24}/><span>FOR YOU</span></div><div className="letter-date">03 / 12</div></div>
       <div className="letter-paper">
         <div className="paper-topline"><span>A LITTLE LETTER</span><span>JUST FOR PRACHI</span></div>
-        {!open?<><p className="letter-teaser">Some words are better opened slowly.</p><button className="open-letter" onClick={()=>setOpen(true)}>Open your letter <ArrowUpRight size={16}/></button></>:<div className="letter-body typewriter-body"><p>Dear Prachi,</p><p className="typed-copy">{typed}<span className="type-caret">|</span></p><p className="letter-signoff">Wishing you the loveliest birthday,<br/><em>Always cheering for you.</em></p></div>}
+        {!open?<><p className="letter-teaser">Some words are better opened slowly.</p><button className="open-letter" onClick={()=>setOpen(true)}>Open your letter <ArrowUpRight size={16}/></button></>:<div className="letter-body typewriter-body"><p className="typed-copy">{typed}<span className="type-caret">|</span></p></div>}
       </div>
     </Reveal>
   </section>;
