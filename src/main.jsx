@@ -158,7 +158,7 @@ function Story() {
             const leafX=200+dx*.38;
             const leafY=202+(p.y-75)*.18;
             return <g key={"stem-"+i} className="stem-group">
-              <path d={"M200 250 C"+c1x+" 210 "+c2x+" "+(p.y+76)+" "+p.x+" "+endY} fill="none" stroke="url(#atelierStem)" strokeWidth="4.2" strokeLinecap="round"/>
+              <path d={"M200 250 C"+c1x+" 210 "+c2x+" "+(p.y+76)+" "+p.x+" "+endY} fill="none" stroke="#263e32" strokeWidth="8" strokeLinecap="round" opacity=".8"/><path d={"M200 250 C"+c1x+" 210 "+c2x+" "+(p.y+76)+" "+p.x+" "+endY} fill="none" stroke="#a1bb8e" strokeWidth="4.8" strokeLinecap="round"/>
               <path d={"M"+leafX+" "+leafY+" C"+(leafX-23)+" "+(leafY-26)+" "+(leafX-43)+" "+(leafY-15)+" "+(leafX-36)+" "+(leafY+2)+" C"+(leafX-24)+" "+(leafY+12)+" "+(leafX-10)+" "+(leafY+8)+" "+leafX+" "+leafY} fill="url(#atelierLeaf)" stroke="#b5c59f" strokeOpacity=".3" strokeWidth="1"/>
               <path d={"M"+(leafX+4)+" "+(leafY+16)+" C"+(leafX+25)+" "+(leafY-9)+" "+(leafX+43)+" "+(leafY-2)+" "+(leafX+36)+" "+(leafY+14)+" C"+(leafX+25)+" "+(leafY+28)+" "+(leafX+11)+" "+(leafY+25)+" "+(leafX+4)+" "+(leafY+16)} fill="url(#atelierLeaf)" stroke="#b5c59f" strokeOpacity=".3" strokeWidth="1"/>
             </g>;
