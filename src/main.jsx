@@ -88,9 +88,9 @@ function FlowerArt({type,size=72}) {
       <radialGradient id={"petal-"+type+"-"+uid} cx="35%" cy="28%"><stop offset="0%" stopColor={type==="daisy"?"#fff4e6":type==="rose"?"#f7c5c7":"#f9d5cf"}/><stop offset="100%" stopColor={type==="daisy"?"#d8aeb5":type==="rose"?"#a96a83":"#bd7c91"}/></radialGradient>
       <radialGradient id={"heart-"+type+"-"+uid} cx="35%" cy="30%"><stop offset="0%" stopColor="#ffe5ae"/><stop offset="100%" stopColor="#bd805d"/></radialGradient>
     </defs>
-    {type==="tulip"?<><path d="M50 78 C33 65 20 43 34 19 C41 31 46 28 50 8 C55 28 61 31 67 19 C81 43 67 65 50 78Z" fill="url(#petal-tulip)" stroke="#e4b8b0" strokeWidth="1.2"/><path d="M50 73 C44 54 45 34 50 12 C55 35 57 54 50 73Z" fill="#f6d1c2" opacity=".42"/></>:Array.from({length:petals},(_,i)=><ellipse key={i} cx="50" cy={type==="rose"?25:23} rx={type==="rose"?12:8} ry={type==="rose"?23:17} transform={"rotate("+(i*360/petals)+" 50 50)"} fill={"url(#petal-"+type+"-"+uid+")"} stroke={type==="daisy"?"#f0d7d0":"#e8b9b6"} strokeWidth=".8"/>))}
+    {type==="tulip"?<><path d="M50 78 C33 65 20 43 34 19 C41 31 46 28 50 8 C55 28 61 31 67 19 C81 43 67 65 50 78Z" fill={"url(#petal-tulip-"+uid+")"} stroke="#e4b8b0" strokeWidth="1.2"/><path d="M50 73 C44 54 45 34 50 12 C55 35 57 54 50 73Z" fill="#f6d1c2" opacity=".42"/></>:Array.from({length:petals},(_,i)=><ellipse key={i} cx="50" cy={type==="rose"?25:23} rx={type==="rose"?12:8} ry={type==="rose"?23:17} transform={"rotate("+(i*360/petals)+" 50 50)"} fill={"url(#petal-"+type+"-"+uid+")"} stroke={type==="daisy"?"#f0d7d0":"#e8b9b6"} strokeWidth=".8"/>))}
     {type==="rose"&&<><circle cx="50" cy="50" r="17" fill="#bd7b8d"/><path d="M50 36 C64 38 65 53 54 59 C44 65 34 56 40 47 C45 40 56 43 56 50 C56 55 50 57 47 53" fill="none" stroke="#f4c3bb" strokeWidth="5" strokeLinecap="round"/></>}
-    {type==="daisy"&&<circle cx="50" cy="50" r="10" fill="url(#heart-daisy)" stroke="#f3d89d" strokeWidth="1"/>}
+    {type==="daisy"&&<circle cx="50" cy="50" r="10" fill={"url(#heart-daisy-"+uid+")"} stroke="#f3d89d" strokeWidth="1"/>}
     {type==="tulip"&&<path d="M50 35 C54 42 55 48 50 55 C45 48 46 42 50 35Z" fill="#f6e0cf" opacity=".48"/>}
   </svg>;
 }
@@ -131,7 +131,7 @@ function Story() {
           <path d="M160 248 Q165 283 184 294" fill="none" stroke="#fff" strokeOpacity=".18" strokeWidth="4" strokeLinecap="round"/>
           <path d="M151 298 Q200 315 249 298" fill="none" stroke="#f2d6d5" strokeOpacity=".38"/>
         </svg>
-        {blooms.map((type,i)=>{const p=positions[i];return <motion.div key={"bloom-"+i} className={"bouquet-bloom bloom-"+type} style={{left:p.x+"%",top:p.y+"%"}} initial={{opacity:0,scale:.1,rotate:-35,y:24}} animate={{opacity:1,scale:1,rotate:0,y:0}} transition={{type:"spring",stiffness:175,damping:13,delay:.04}}><FlowerArt type={type} size={82}/></motion.div>})}
+        {blooms.map((type,i)=>{const p=positions[i];return <div key={"bloom-"+i} className="bouquet-anchor" style={{left:p.x+"%",top:p.y+"%"}}><motion.div className={"bouquet-bloom bloom-"+type} initial={{opacity:0,scale:.1,rotate:-35,y:24}} animate={{opacity:1,scale:1,rotate:0,y:0}} transition={{type:"spring",stiffness:175,damping:13,delay:.04}}><FlowerArt type={type} size={82}/></motion.div></div>})}
         {blooms.length===0&&<div className="atelier-empty"><div className="empty-vase"><Flower2 size={34}/></div><span>YOUR CANVAS IS WAITING</span><small>Choose your first bloom below</small></div>}
         {complete&&<div className="atelier-confetti" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{"--i":i,left:(i*5.3+4)+"%",top:((i*29)%78+3)+"%"}}/>)}</div>}
       </div>
