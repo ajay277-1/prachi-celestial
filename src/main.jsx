@@ -537,7 +537,7 @@ function BirthdayCake() {
       {blown&&<motion.div className="wish-reveal" initial={{opacity:0,y:12,scale:.9}} animate={{opacity:1,y:0,scale:1}}><Sparkles size={22}/><span>May your wish find its way to you.</span></motion.div>}
     </div>
     <div className="cake-controls">
-      {!blown?<button className="cake-primary" onClick={startMic} disabled={mic==="listening"}><Volume2 size={16}/>{mic==="listening"?"Listening — blow now":"Blow on the candles"}</button>:<button className="cake-primary" onClick={relight}><Sparkles size={16}/>Light the candles again</button>}
+      {!blown?<button className="cake-primary" onClick={startMic} disabled={mic==="listening"}><Volume2 size={16}/>{"Blow on the candles"}</button>:<button className="cake-primary" onClick={relight}><Sparkles size={16}/>Light the candles again</button>}
       {error&&<p className="mic-error">{error}</p>}
       {!blown&&mic==="listening"&&<p className="mic-hint">Blow gently towards your phone to put out the flames.</p>}
       {blown&&<p className="mic-hint">Your wish has been sent into the universe.</p>}
