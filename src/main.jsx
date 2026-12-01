@@ -476,7 +476,7 @@ function CreativeKeepsakes() {
           </div>
         </div>
         <div className="birthday-player-foot"><span>PRESS PLAY & ENJOY</span><span>♫ &nbsp; A LITTLE BIRTHDAY SURPRISE</span></div>
-        <audio className="birthday-audio-source" ref={audioRef} src={base+"prachi-original-song.mp3"} preload="metadata"
+        <audio className="birthday-audio-source" ref={audioRef} src="https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-original-song.mp3" preload="metadata"
           onLoadedMetadata={e=>{setDuration(e.currentTarget.duration||0);setAudioReady(true);setAudioError(false)}}
           onDurationChange={e=>setDuration(e.currentTarget.duration||0)}
           onTimeUpdate={e=>setElapsed(e.currentTarget.currentTime||0)}
