@@ -147,7 +147,7 @@ function Story() {
     <Reveal className="story-heading">
       <p className="eyebrow">THE LITTLE FLOWER ATELIER</p>
       <h2>A bouquet, <em>made by you.</em></h2>
-      <p className="story-intro">Roses, lilies and tulips — her favourites. Pick five blooms and put together a little bouquet.</p>
+      <p className="story-intro">Roses, lilies and tulips your favourites. Pick five blooms and put together a little bouquet.</p>
     </Reveal>
     <div className={"atelier-shell"+(complete?" atelier-complete":"")}>
       <div className="atelier-topline"><span>FLORAL STUDIO · NO. 03</span><span>{String(blooms.length).padStart(2,"0")} / 05 BLOOMS</span></div>
