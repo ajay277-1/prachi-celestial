@@ -81,9 +81,43 @@ function Hero() {
 }
 
 function Story() {
- const [active,setActive]=useState(-1);
- const moments=[{n:"01",name:"The little things",line:"A smile that changes the mood of an entire day.",detail:"Some magic quietly makes everything feel lighter."},{n:"02",name:"The brave things",line:"Every new beginning you choose for yourself.",detail:"May you keep surprising yourself with how far your courage can take you."},{n:"03",name:"The almost-missed things",line:"The tiny details that make a day yours.",detail:"A favourite song, an unexpected laugh, a sky worth stopping for."},{n:"04",name:"The yet-to-come things",line:"All the beautiful chapters still waiting.",detail:"Your story is still unfolding. The best pages are still ahead."}];
- return <section className="story section-pad" id="story"><div className="section-index"><span>01</span><i/></div><Reveal className="story-heading"><p className="eyebrow">A NOTE FROM THE UNIVERSE</p><h2>Some people make<br/>the ordinary feel <em>extraordinary.</em></h2><p className="story-intro">Not everything beautiful needs a grand moment. Sometimes, it is hidden in the little things.</p></Reveal><div className="magic-experience"><div className="magic-sky"><div className="magic-sun"/><div className="magic-orbit orbit-a"/><div className="magic-orbit orbit-b"/>{moments.map((m,i)=><button key={m.n} className={"magic-star star-"+i+(active===i?" active":"")} onClick={()=>setActive(active===i?-1:i)} aria-label={"Reveal "+m.name}><span>{m.n}</span></button>)}<div className="magic-sky-label">FOUR LITTLE CONSTELLATIONS · TAP TO DISCOVER</div></div><div className="magic-reveal" aria-live="polite">{active<0?<><span className="eyebrow">A LITTLE UNIVERSE OF HER OWN</span><h3>Find the hidden <em>bright spots.</em></h3><p>There are four little things waiting for you here.</p></>:<><span className="eyebrow">CONSTELLATION {moments[active].n}</span><h3>{moments[active].name}</h3><p>{moments[active].line}</p><small>{moments[active].detail}</small></>}</div></div></section>;
+  const [opened,setOpened]=useState(-1);
+  const gifts=[
+    {id:"01",label:"FOR YOUR SMILE",title:"A little more joy.",message:"May your days be filled with the kind of happiness that arrives unexpectedly — a silly laugh, a favourite song, and people who make the ordinary feel special.",sign:"A thousand reasons to smile"},
+    {id:"02",label:"FOR YOUR DREAMS",title:"Room to become.",message:"May you never feel you have to rush your story. Keep dreaming in your own way, keep choosing what feels right, and let the future surprise you.",sign:"Your story, your pace"},
+    {id:"03",label:"FOR WHAT'S NEXT",title:"The best is unwritten.",message:"Here's to places you haven't seen, memories you haven't made, and versions of yourself you haven't met yet. I hope this year feels wonderfully yours.",sign:"To your next chapter"}
+  ];
+  return <section className="story section-pad" id="story">
+    <div className="section-index"><span>01</span><i/></div>
+    <Reveal className="story-heading">
+      <p className="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+      <h2>Three little gifts.<br/><em>One very special day.</em></h2>
+      <p className="story-intro">I wrapped a few wishes for you. Pick one, open it, and see what's waiting inside.</p>
+    </Reveal>
+    <div className="gift-experience">
+      <div className="gift-row">
+        {gifts.map((gift,i)=><motion.button key={gift.id} className={"gift-choice gift-choice-"+i+(opened===i?" gift-opened":"")} onClick={()=>setOpened(opened===i?-1:i)} whileHover={{y:-7}} whileTap={{scale:.97}} aria-expanded={opened===i}>
+          <span className="gift-number">SURPRISE {gift.id}</span>
+          <span className="gift-object" aria-hidden="true">
+            <span className="gift-box"><i className="gift-ribbon-v"/><i className="gift-ribbon-h"/></span>
+            <span className="gift-lid"><i className="gift-bow bow-left"/><i className="gift-bow bow-right"/><i className="gift-ribbon-top"/></span>
+            <span className="gift-light"/>
+          </span>
+          <span className="gift-label">{gift.label}</span>
+          <span className="gift-action">{opened===i?"CLOSE GIFT":"UNWRAP"} <ArrowUpRight size={13}/></span>
+        </motion.button>)}
+      </div>
+      <AnimatePresence mode="wait">
+        {opened<0?<motion.div key="prompt" className="gift-message gift-message-prompt" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}><span className="eyebrow">A NOTE UNDER THE RIBBON</span><h3>Which one will you <em>open first?</em></h3><p>Each little box holds a different wish for the year ahead.</p></motion.div>
+        :<motion.div key={gifts[opened].id} className="gift-message" initial={{opacity:0,y:18,filter:"blur(8px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-12,filter:"blur(6px)"}} transition={{duration:.45}}>
+          <span className="eyebrow">A WISH, UNWRAPPED · {gifts[opened].id}</span>
+          <h3>{gifts[opened].title}</h3>
+          <p>{gifts[opened].message}</p>
+          <small>{gifts[opened].sign}</small>
+        </motion.div>}
+      </AnimatePresence>
+    </div>
+  </section>;
 }
 
 function Interlude() {
