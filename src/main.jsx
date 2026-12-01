@@ -338,8 +338,8 @@ function CreativeKeepsakes() {
     </div>
     <section className="creator-section song-section section-pad" id="your-song">
       <div className="section-index"><span>06</span><i/></div>
-      <Reveal className="section-title"><p className="eyebrow">A SOUNDTRACK FOR HER DAY</p><h2>A song made <em>with feeling.</em></h2><p>Not just a song. A little piece of this day, saved in sound.</p></Reveal>
-      <div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">AN ORIGINAL, JUST FOR PRACHI</span><h3>A melody for your next chapter.</h3><p>Put your headphones on. This one's yours.</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div>
+      <Reveal className="section-title"><p className="eyebrow">A LITTLE BIRTHDAY SOUNDTRACK</p><h2>A little song <em>for your day.</em></h2><p>Just a small birthday surprise to add a little music to your day.</p></Reveal>
+      <div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">PRAchi's BIRTHDAY TRACK</span><h3>Your birthday tune.</h3><p>Turn up the volume and enjoy!</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div>
     </section>
   </>;
 }
