@@ -5,10 +5,10 @@ import { ArrowDown, ArrowUpRight, Volume2, VolumeX, Sparkles, Heart, Play, Pause
 import "./styles.css";
 
 const photos = [
-  { src:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85", title:"Little things", note:"The smallest moments can become the brightest memories." },
-  { src:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=85", title:"Golden hours", note:"Some days deserve to be kept a little longer." },
-  { src:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85", title:"Soft beginnings", note:"A new page, with a thousand beautiful possibilities." },
-  { src:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=85", title:"A little wonder", note:"May life keep surprising you in the loveliest ways." }
+  { src:import.meta.env.BASE_URL+"images/prachi-then-01.webp", title:"The little beginnings", note:"A school-day photograph from the early chapters — a reminder that every lovely story starts somewhere." , alt:"Prachi as a young school student in uniform" },
+  { src:import.meta.env.BASE_URL+"images/prachi-then-02.webp", title:"A younger, quieter chapter", note:"A tiny snapshot from years ago, holding the kind of memory that becomes more special with time.", alt:"Prachi in a pink childhood outfit" },
+  { src:import.meta.env.BASE_URL+"images/prachi-now-01.webp", title:"Golden-hour grace", note:"That warm light, the beautiful traditional outfit, and a moment that deserves its own little frame.", alt:"Prachi in a yellow traditional outfit" },
+  { src:import.meta.env.BASE_URL+"images/prachi-now-02.webp", title:"Her own kind of confidence", note:"A candid little moment — effortless, graceful, and completely her own.", alt:"Prachi in a black top and beige trousers" }
 ];
 
 const wishes = [
@@ -198,8 +198,8 @@ function Memories() {
   return <section className="memories section-pad" id="memories">
     <div className="section-index"><span>02</span><i/></div>
     <Reveal className="section-title"><p className="eyebrow">KEPT CLOSE, ALWAYS</p><h2>A few little <em>keepsakes.</em></h2><p>Four tiny windows into a world of lovely things.</p></Reveal>
-    <div className="memory-grid">{photos.map((p,i)=><Reveal key={p.title} delay={i*.08} className={"memory-card memory-"+i}><button onClick={()=>setSelected(p)} aria-label={"Open "+p.title}><img src={p.src} alt={p.title} loading="lazy"/><span className="memory-shade"/><span className="memory-meta"><small>KEEPSAKE 0{i+1}</small><b>{p.title}</b></span><span className="memory-open"><ArrowUpRight size={17}/></span></button></Reveal>)}</div>
-    {selected&&<div className="lightbox" role="dialog" aria-modal="true" onClick={()=>setSelected(null)}><button className="lightbox-close" aria-label="Close"><X/></button><div className="lightbox-card" onClick={e=>e.stopPropagation()}><img src={selected.src} alt={selected.title}/><div><span className="eyebrow">A LITTLE KEEPSAKE</span><h3>{selected.title}</h3><p>{selected.note}</p></div></div></div>}
+    <div className="memory-grid">{photos.map((p,i)=><Reveal key={p.title} delay={i*.08} className={"memory-card memory-"+i}><button onClick={()=>setSelected(p)} aria-label={"Open "+p.title}><img src={p.src} alt={p.alt || p.title} loading="lazy"/><span className="memory-shade"/><span className="memory-meta"><small>KEEPSAKE 0{i+1}</small><b>{p.title}</b></span><span className="memory-open"><ArrowUpRight size={17}/></span></button></Reveal>)}</div>
+    {selected&&<div className="lightbox" role="dialog" aria-modal="true" onClick={()=>setSelected(null)}><button className="lightbox-close" aria-label="Close"><X/></button><div className="lightbox-card" onClick={e=>e.stopPropagation()}><img src={selected.src} alt={selected.alt || selected.title}/><div><span className="eyebrow">A LITTLE KEEPSAKE</span><h3>{selected.title}</h3><p>{selected.note}</p></div></div></div>}
   </section>;
 }
 
