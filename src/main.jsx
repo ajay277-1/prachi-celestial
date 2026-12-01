@@ -241,8 +241,79 @@ function Letter() {
   </section>;
 }
 
-function CreativeKeepsakes() { const base=import.meta.env.BASE_URL; return <><section className="creator-section section-pad" id="your-film"><div className="section-index"><span>05</span><i/></div><Reveal className="section-title"><p className="eyebrow">A MEMORY IN MOTION</p><h2>Your little <em>birthday film.</em></h2><p>A little film, made with care. Press play and let the memories do the talking.</p></Reveal><div className="creator-frame video-frame cinematic-player"><video className="uploaded-video" src={base+"media/prachi-birthday-film.mp4"} controls playsInline preload="metadata" poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85">Your browser does not support video playback.</video><div className="player-caption"><span className="eyebrow">THE PREMIERE</span><span>A STORY MADE ONLY FOR YOU</span></div></div></section><section className="creator-section song-section section-pad" id="your-song"><div className="section-index"><span>06</span><i/></div><Reveal className="section-title"><p className="eyebrow">A SOUNDTRACK FOR HER DAY</p><h2>A song made <em>with feeling.</em></h2><p>Not just a song. A little piece of this day, saved in sound.</p></Reveal><div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">AN ORIGINAL, JUST FOR PRACHI</span><h3>A melody for your next chapter.</h3><p>Put your headphones on. This one's yours.</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div></section></>; }
-
+function CreativeKeepsakes() {
+  const base=import.meta.env.BASE_URL;
+  const videoRef=React.useRef(null);
+  const [videoOpen,setVideoOpen]=useState(false);
+  const [playbackBlocked,setPlaybackBlocked]=useState(false);
+  const [mediaError,setMediaError]=useState(false);
+  const poster="https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-now-01.webp";
+  const openVideo=()=>{
+    setMediaError(false);
+    setPlaybackBlocked(false);
+    setVideoOpen(true);
+    const player=videoRef.current;
+    if(player){
+      try{player.currentTime=0}catch(e){}
+      const promise=player.play();
+      if(promise?.catch)promise.catch(()=>setPlaybackBlocked(true));
+    }
+  };
+  const closeVideo=()=>{
+    const player=videoRef.current;
+    if(player){player.pause();try{player.currentTime=0}catch(e){}}
+    setVideoOpen(false);
+    setPlaybackBlocked(false);
+  };
+  useEffect(()=>{
+    if(!videoOpen)return;
+    const onKey=(event)=>{if(event.key==="Escape")closeVideo()};
+    window.addEventListener("keydown",onKey);
+    return()=>window.removeEventListener("keydown",onKey);
+  },[videoOpen]);
+  return <>
+    <style>{"\n      .clip-edit-wrap{width:min(100%,760px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px}\n      .clip-cover-frame{position:relative;padding:9px;border-radius:29px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(217,184,137,.2) 35%,rgba(255,255,255,.035) 72%);box-shadow:0 32px 90px rgba(0,0,0,.34),0 0 65px rgba(191,137,157,.08)}\n      .clip-cover{position:relative;isolation:isolate;display:block;width:min(calc(100vw - 62px),360px,42.75svh);aspect-ratio:9/16;max-height:76svh;overflow:hidden;border:1px solid rgba(255,241,229,.23);border-radius:21px;padding:0;background:#211827;color:#fff;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}\n      .clip-cover:focus-visible{outline:2px solid #f0d3ad;outline-offset:5px}\n      .clip-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;z-index:-3;filter:saturate(.84) contrast(1.03);transform:scale(1.015);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s}\n      .clip-cover:hover .clip-cover-photo{transform:scale(1.065);filter:saturate(1) contrast(1.04)}\n      .clip-cover-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(13,10,18,.58) 0%,rgba(13,10,18,.08) 29%,rgba(13,10,18,.12) 48%,rgba(13,10,18,.88) 100%),linear-gradient(90deg,rgba(22,12,24,.25),transparent 60%)}\n      .clip-cover-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,rgba(255,220,179,.19),transparent 43%),linear-gradient(135deg,rgba(255,255,255,.12),transparent 32%,transparent 70%,rgba(221,177,147,.12))}\n      .clip-cover-top{position:absolute;top:20px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}\n      .clip-cover-brand{display:flex;align-items:center;gap:8px;color:#fff1dc;font-size:7px;letter-spacing:.23em;font-weight:600}\n      .clip-cover-brand i{width:6px;height:6px;border-radius:50%;background:#e6c49b;box-shadow:0 0 13px #e6c49b}\n      .clip-cover-count{color:rgba(255,246,236,.8);font-size:7px;letter-spacing:.2em}\n      .clip-cover-rule{position:absolute;top:62px;left:20px;right:20px;height:1px;background:linear-gradient(90deg,rgba(255,235,211,.65),rgba(255,255,255,.08),transparent)}\n      .clip-cover-center{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:13px;width:100%}\n      .clip-play-ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,244,227,.72);background:rgba(29,20,31,.28);backdrop-filter:blur(9px);box-shadow:0 0 0 9px rgba(255,255,255,.055),0 12px 40px rgba(0,0,0,.28);transition:transform .35s,background .35s,box-shadow .35s}\n      .clip-play-ring svg{width:23px;height:23px;margin-left:4px;color:#fff4e6;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}\n      .clip-cover:hover .clip-play-ring{transform:scale(1.08);background:rgba(217,184,137,.28);box-shadow:0 0 0 13px rgba(255,255,255,.06),0 14px 48px rgba(0,0,0,.34)}\n      .clip-tap-label{font-size:7px;letter-spacing:.26em;color:#fff1df;text-shadow:0 2px 10px rgba(0,0,0,.4)}\n      .clip-cover-copy{position:absolute;left:23px;right:23px;bottom:77px;text-align:center}\n      .clip-cover-kicker{display:block;margin-bottom:13px;color:#f0d2ab;font-size:7px;letter-spacing:.3em;font-weight:500}\n      .clip-cover-title{display:block;font:clamp(31px,8vw,42px)/1.05 var(--serif);letter-spacing:-.035em;color:#fff5ed;text-shadow:0 3px 24px rgba(0,0,0,.32)}\n      .clip-cover-title em{display:block;margin-top:3px;color:#f0d0a8;font-weight:400}\n      .clip-cover-caption{display:block;margin-top:13px;color:rgba(255,245,236,.83);font-size:9px;letter-spacing:.06em}\n      .clip-cover-bottom{position:absolute;left:20px;right:20px;bottom:19px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(255,239,222,.35);color:rgba(255,242,229,.86);font-size:6px;letter-spacing:.19em}\n      .clip-cover-bottom span:last-child{color:#f0d2ab}\n      .clip-poster-note{display:flex;align-items:center;justify-content:center;gap:13px;color:#a99aaa;font-size:7px;letter-spacing:.2em;text-align:center}\n      .clip-poster-note i{display:block;width:25px;height:1px;background:rgba(217,184,137,.44)}\n      .clip-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(8,6,13,.94);backdrop-filter:blur(22px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}\n      .clip-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}\n      .clip-modal:before{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(140,97,124,.2),transparent 58%)}\n      .clip-modal-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:13px;width:100%;max-height:94svh;transform:translateY(18px) scale(.975);transition:transform .45s cubic-bezier(.2,.75,.2,1)}\n      .clip-modal.is-open .clip-modal-inner{transform:translateY(0) scale(1)}\n      .clip-modal-top{width:min(100%,430px);display:flex;align-items:center;justify-content:space-between;padding:0 2px;color:#d9b889;font-size:7px;letter-spacing:.22em}\n      .clip-close{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.23);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;transition:transform .25s,background .25s}\n      .clip-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.15)}\n      .clip-video-shell{position:relative;width:min(calc(100vw - 46px),390px,48svh);aspect-ratio:9/16;max-height:88svh;padding:5px;border:1px solid rgba(230,195,157,.45);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 45px rgba(205,155,166,.09);overflow:hidden}\n      .clip-video{display:block;width:100%;height:100%;aspect-ratio:9/16;object-fit:contain;border-radius:11px;background:#050407}\n      .clip-media-error{position:absolute;inset:5px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;border-radius:11px;background:rgba(12,9,17,.94);color:#f3e7df}\n      .clip-media-error svg{color:#d9b889}\n      .clip-media-error b{font:24px var(--serif);font-weight:400}\n      .clip-media-error span{max-width:290px;color:#b9a9b7;font-size:11px;line-height:1.8}\n      .clip-play-hint{color:#d3c2d0;font-size:9px;letter-spacing:.08em;text-align:center}\n      .clip-modal-foot{color:#8e7d90;font-size:7px;letter-spacing:.2em;text-align:center}\n      @media(max-width:600px){\n        .clip-cover-frame{padding:7px;border-radius:24px}\n        .clip-cover{width:min(calc(100vw - 56px),330px,42.75svh);border-radius:17px}\n        .clip-cover-top{top:16px;left:16px;right:16px}\n        .clip-cover-rule{top:54px;left:16px;right:16px}\n        .clip-cover-copy{left:17px;right:17px;bottom:67px}\n        .clip-cover-title{font-size:clamp(30px,9vw,37px)}\n        .clip-cover-bottom{left:16px;right:16px;bottom:15px;font-size:5.5px}\n        .clip-play-ring{width:68px;height:68px}\n        .clip-poster-note{font-size:6px;letter-spacing:.16em;gap:9px}\n        .clip-modal{padding:12px}\n        .clip-modal-inner{gap:9px}\n        .clip-modal-top{font-size:6px}\n        .clip-video-shell{width:min(calc(100vw - 30px),360px,48svh);border-radius:13px}\n      }\n      @media(prefers-reduced-motion:reduce){\n        .clip-cover-photo,.clip-play-ring,.clip-modal,.clip-modal-inner,.clip-close{transition:none!important}\n      }\n"}</style>
+    <section className="creator-section section-pad" id="your-film">
+      <div className="section-index"><span>05</span><i/></div>
+      <Reveal className="section-title">
+        <p className="eyebrow">THREE CLIPS, ONE LITTLE EDIT</p>
+        <h2>A little <em>video edit.</em></h2>
+        <p>Just 3 clips I put together for ur birthday. Hope u like it!</p>
+      </Reveal>
+      <div className="clip-edit-wrap">
+        <div className="clip-cover-frame">
+          <button className="clip-cover" type="button" onClick={openVideo} aria-label="Open and play Prachi's birthday video edit">
+            <img className="clip-cover-photo" src={poster} alt="" />
+            <span className="clip-cover-shade"/>
+            <span className="clip-cover-glow"/>
+            <span className="clip-cover-top"><span className="clip-cover-brand"><i/>A LITTLE BIRTHDAY EDIT</span><span className="clip-cover-count">03 CLIPS</span></span>
+            <span className="clip-cover-rule"/>
+            <span className="clip-cover-center"><span className="clip-play-ring"><Play fill="currentColor"/></span><span className="clip-tap-label">TAP TO WATCH</span></span>
+            <span className="clip-cover-copy"><span className="clip-cover-kicker">A SMALL THING, JUST FOR YOU</span><span className="clip-cover-title">A little<em>birthday edit.</em></span><span className="clip-cover-caption">Three clips put together with care.</span></span>
+            <span className="clip-cover-bottom"><span>9:16 · VERTICAL CUT</span><span>ORIGINAL VIDEO SOUND</span></span>
+          </button>
+        </div>
+        <div className="clip-poster-note"><i/> TAP THE COVER TO PLAY WITH SOUND <i/></div>
+      </div>
+    </section>
+    <div className={"clip-modal"+(videoOpen?" is-open":"")} role="dialog" aria-modal={videoOpen?"true":"false"} aria-hidden={!videoOpen} onClick={e=>{if(e.target===e.currentTarget)closeVideo()}}>
+      <div className="clip-modal-inner">
+        <div className="clip-modal-top"><span>PRACHI · A LITTLE VIDEO EDIT</span><button className="clip-close" type="button" onClick={closeVideo} aria-label="Close video"><X size={18}/></button></div>
+        <div className="clip-video-shell">
+          <video ref={videoRef} className="clip-video" src={base+"media/prachi-birthday-film.mp4"} controls playsInline preload="metadata" poster={poster} onError={()=>setMediaError(true)} onCanPlay={()=>setMediaError(false)}>Your browser does not support video playback.</video>
+          {mediaError&&<div className="clip-media-error"><Play size={24}/><b>Video file not found yet</b><span>Upload your edited video to <strong>public/media/prachi-birthday-film.mp4</strong> in the GitHub repo. This cover and player are already ready for it.</span></div>}
+        </div>
+        {playbackBlocked&&!mediaError&&<p className="clip-play-hint">Tap the play button below to start the video. Sound is on.</p>}
+        <span className="clip-modal-foot">VERTICAL VIDEO · SOUND INCLUDED</span>
+      </div>
+    </div>
+    <section className="creator-section song-section section-pad" id="your-song">
+      <div className="section-index"><span>06</span><i/></div>
+      <Reveal className="section-title"><p className="eyebrow">A SOUNDTRACK FOR HER DAY</p><h2>A song made <em>with feeling.</em></h2><p>Not just a song. A little piece of this day, saved in sound.</p></Reveal>
+      <div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">AN ORIGINAL, JUST FOR PRACHI</span><h3>A melody for your next chapter.</h3><p>Put your headphones on. This one's yours.</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div>
+    </section>
+  </>;
+}
 function BirthdayCake() {
   const [mic,setMic]=useState("off");
   const [blown,setBlown]=useState(false);
