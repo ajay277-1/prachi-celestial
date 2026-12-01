@@ -339,7 +339,7 @@ function CreativeKeepsakes() {
     <section className="creator-section song-section section-pad" id="your-song">
       <div className="section-index"><span>06</span><i/></div>
       <Reveal className="section-title"><p className="eyebrow">A LITTLE BIRTHDAY SOUNDTRACK</p><h2>A little song <em>for your day.</em></h2><p>Just a small birthday surprise to add a little music to your day.</p></Reveal>
-      <div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">PRAchi's BIRTHDAY TRACK</span><h3>Your birthday tune.</h3><p>Turn up the volume and enjoy!</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div>
+      <div className="song-card"><div className="vinyl-art"><div className="vinyl-disc"><div className="vinyl-label"><Music2 size={22}/></div></div></div><div className="song-details"><span className="eyebrow">A BIRTHDAY TRACK FOR PRACHI</span><h3>A little birthday tune.</h3><p>Turn up the volume and enjoy!</p><audio className="audio-player" src={base+"media/prachi-original-song.mp3"} controls preload="metadata"/></div></div>
     </section>
   </>;
 }
