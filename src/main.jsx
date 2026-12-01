@@ -80,42 +80,73 @@ function Hero() {
   </section>;
 }
 
+function FlowerArt({type,size=72}) {
+  const petals=type==="daisy"?10:type==="rose"?9:6;
+  return <svg className={"flower-art flower-art-"+type} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id={"petal-"+type} cx="35%" cy="28%"><stop offset="0%" stopColor={type==="daisy"?"#fff4e6":type==="rose"?"#f7c5c7":"#f9d5cf"}/><stop offset="100%" stopColor={type==="daisy"?"#d8aeb5":type==="rose"?"#a96a83":"#bd7c91"}/></radialGradient>
+      <radialGradient id={"heart-"+type} cx="35%" cy="30%"><stop offset="0%" stopColor="#ffe5ae"/><stop offset="100%" stopColor="#bd805d"/></radialGradient>
+    </defs>
+    {type==="tulip"?<><path d="M50 78 C33 65 20 43 34 19 C41 31 46 28 50 8 C55 28 61 31 67 19 C81 43 67 65 50 78Z" fill="url(#petal-tulip)" stroke="#e4b8b0" strokeWidth="1.2"/><path d="M50 73 C44 54 45 34 50 12 C55 35 57 54 50 73Z" fill="#f6d1c2" opacity=".42"/></>:Array.from({length:petals},(_,i)=><ellipse key={i} cx="50" cy={type==="rose"?25:23} rx={type==="rose"?12:8} ry={type==="rose"?23:17} transform={"rotate("+(i*360/petals)+" 50 50)"} fill={"url(#petal-"+type+")"} stroke={type==="daisy"?"#f0d7d0":"#e8b9b6"} strokeWidth=".8"/>))}
+    {type==="rose"&&<><circle cx="50" cy="50" r="17" fill="#bd7b8d"/><path d="M50 36 C64 38 65 53 54 59 C44 65 34 56 40 47 C45 40 56 43 56 50 C56 55 50 57 47 53" fill="none" stroke="#f4c3bb" strokeWidth="5" strokeLinecap="round"/></>}
+    {type==="daisy"&&<circle cx="50" cy="50" r="10" fill="url(#heart-daisy)" stroke="#f3d89d" strokeWidth="1"/>}
+    {type==="tulip"&&<path d="M50 35 C54 42 55 48 50 55 C45 48 46 42 50 35Z" fill="#f6e0cf" opacity=".48"/>}
+  </svg>;
+}
+
 function Story() {
-  const [opened,setOpened]=useState(-1);
-  const gifts=[
-    {id:"01",label:"FOR YOUR SMILE",title:"A little more joy.",message:"May your days be filled with the kind of happiness that arrives unexpectedly — a silly laugh, a favourite song, and people who make the ordinary feel special.",sign:"A thousand reasons to smile"},
-    {id:"02",label:"FOR YOUR DREAMS",title:"Room to become.",message:"May you never feel you have to rush your story. Keep dreaming in your own way, keep choosing what feels right, and let the future surprise you.",sign:"Your story, your pace"},
-    {id:"03",label:"FOR WHAT'S NEXT",title:"The best is unwritten.",message:"Here's to places you haven't seen, memories you haven't made, and versions of yourself you haven't met yet. I hope this year feels wonderfully yours.",sign:"To your next chapter"}
+  const [blooms,setBlooms]=useState([]);
+  const [complete,setComplete]=useState(false);
+  const flowerTypes=[
+    {id:"rose",name:"Velvet rose",note:"Soft & timeless"},
+    {id:"daisy",name:"Morning daisy",note:"Bright & carefree"},
+    {id:"tulip",name:"Blush tulip",note:"A fresh beginning"}
   ];
+  const positions=[{x:50,y:22},{x:33,y:32},{x:67,y:30},{x:20,y:42},{x:80,y:41}];
+  const addFlower=(type)=>{
+    if(complete||blooms.length>=5)return;
+    const next=[...blooms,type];
+    setBlooms(next);
+    if(next.length===5)setComplete(true);
+  };
+  const reset=()=>{setBlooms([]);setComplete(false)};
   return <section className="story section-pad" id="story">
     <div className="section-index"><span>01</span><i/></div>
     <Reveal className="story-heading">
-      <p className="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
-      <h2>Three little gifts.<br/><em>One very special day.</em></h2>
-      <p className="story-intro">I wrapped a few wishes for you. Pick one, open it, and see what's waiting inside.</p>
+      <p className="eyebrow">THE LITTLE FLOWER ATELIER</p>
+      <h2>A bouquet, <em>made by you.</em></h2>
+      <p className="story-intro">Choose the flowers that feel like you. Watch them come together, one bloom at a time.</p>
     </Reveal>
-    <div className="gift-experience">
-      <div className="gift-row">
-        {gifts.map((gift,i)=><motion.button key={gift.id} className={"gift-choice gift-choice-"+i+(opened===i?" gift-opened":"")} onClick={()=>setOpened(opened===i?-1:i)} whileHover={{y:-7}} whileTap={{scale:.97}} aria-expanded={opened===i}>
-          <span className="gift-number">SURPRISE {gift.id}</span>
-          <span className="gift-object" aria-hidden="true">
-            <span className="gift-box"><i className="gift-ribbon-v"/><i className="gift-ribbon-h"/></span>
-            <span className="gift-lid"><i className="gift-bow bow-left"/><i className="gift-bow bow-right"/><i className="gift-ribbon-top"/></span>
-            <span className="gift-light"/>
-          </span>
-          <span className="gift-label">{gift.label}</span>
-          <span className="gift-action">{opened===i?"CLOSE GIFT":"UNWRAP"} <ArrowUpRight size={13}/></span>
-        </motion.button>)}
+    <div className={"atelier-shell"+(complete?" atelier-complete":"")}>
+      <div className="atelier-topline"><span>FLORAL STUDIO · NO. 03</span><span>{String(blooms.length).padStart(2,"0")} / 05 BLOOMS</span></div>
+      <div className="atelier-stage">
+        <div className="atelier-glow"/>
+        <div className="atelier-sheen"/>
+        <svg className="bouquet-stems" viewBox="0 0 400 330" role="img" aria-label="Your growing bouquet">
+          <defs><linearGradient id="stemGreen" x1="0" x2="1"><stop offset="0" stopColor="#526d5a"/><stop offset=".5" stopColor="#9bb08a"/><stop offset="1" stopColor="#405c4b"/></linearGradient><linearGradient id="vaseGlass" x1="0" x2="1"><stop offset="0" stopColor="#90728c" stopOpacity=".45"/><stop offset=".48" stopColor="#e2bbc5" stopOpacity=".27"/><stop offset="1" stopColor="#80647d" stopOpacity=".58"/></linearGradient></defs>
+          {blooms.map((type,i)=>{const p=positions[i];const midX=200+(p.x-50)*.42;return <g key={"stem-"+i}><path d={"M200 255 Q"+midX+" 210 "+(p.x*4)+" "+(p.y*3+28)} fill="none" stroke="url(#stemGreen)" strokeWidth="4" strokeLinecap="round"/><path d={"M"+(midX-4)+" 208 q-27 -24 -34 -4 q17 21 34 4"} fill="#708e72" opacity=".83"/><path d={"M"+(midX+3)+" 227 q23 -29 36 -12 q-12 23 -36 12"} fill="#8da27d" opacity=".8"/></g>})}
+          <path d="M142 231 Q200 246 258 231 L247 293 Q200 317 153 293Z" fill="url(#vaseGlass)" stroke="#d6b5bf" strokeOpacity=".65" strokeWidth="1.3"/>
+          <path d="M142 231 Q200 244 258 231" fill="none" stroke="#f4d8db" strokeOpacity=".72" strokeWidth="3"/>
+          <path d="M160 248 Q165 283 184 294" fill="none" stroke="#fff" strokeOpacity=".18" strokeWidth="4" strokeLinecap="round"/>
+          <path d="M151 298 Q200 315 249 298" fill="none" stroke="#f2d6d5" strokeOpacity=".38"/>
+        </svg>
+        {blooms.map((type,i)=>{const p=positions[i];return <motion.div key={"bloom-"+i} className={"bouquet-bloom bloom-"+type} style={{left:p.x+"%",top:p.y+"%"}} initial={{opacity:0,scale:.1,rotate:-35,y:24}} animate={{opacity:1,scale:1,rotate:0,y:0}} transition={{type:"spring",stiffness:175,damping:13,delay:.04}}><FlowerArt type={type} size={82}/></motion.div>})}
+        {blooms.length===0&&<div className="atelier-empty"><div className="empty-vase"><Flower2 size={34}/></div><span>YOUR CANVAS IS WAITING</span><small>Choose your first bloom below</small></div>}
+        {complete&&<div className="atelier-confetti" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{"--i":i}}/>)}</div>}
       </div>
-      <AnimatePresence mode="wait">
-        {opened<0?<motion.div key="prompt" className="gift-message gift-message-prompt" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}><span className="eyebrow">A NOTE UNDER THE RIBBON</span><h3>Which one will you <em>open first?</em></h3><p>Each little box holds a different wish for the year ahead.</p></motion.div>
-        :<motion.div key={gifts[opened].id} className="gift-message" initial={{opacity:0,y:18,filter:"blur(8px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-12,filter:"blur(6px)"}} transition={{duration:.45}}>
-          <span className="eyebrow">A WISH, UNWRAPPED · {gifts[opened].id}</span>
-          <h3>{gifts[opened].title}</h3>
-          <p>{gifts[opened].message}</p>
-          <small>{gifts[opened].sign}</small>
-        </motion.div>}
-      </AnimatePresence>
+      <div className="atelier-progress" aria-label={blooms.length+" of 5 flowers selected"}>{Array.from({length:5},(_,i)=><span key={i} className={i<blooms.length?"filled":""}/>)}</div>
+      <div className="atelier-controls">
+        <div className="atelier-instruction"><span className="eyebrow">{complete?"THE ARRANGEMENT IS COMPLETE":"PICK A BLOOM"}</span><p>{complete?"Your little arrangement is ready.": "Tap a flower to add it to your vase."}</p></div>
+        <div className="flower-picker">
+          {flowerTypes.map(f=><button key={f.id} className={"flower-option flower-option-"+f.id} onClick={()=>addFlower(f.id)} disabled={complete||blooms.length>=5} aria-label={"Add "+f.name}>
+            <FlowerArt type={f.id} size={45}/><span>{f.name}</span><small>{f.note}</small><b>{complete?"ADDED":"ADD +"}</b>
+          </button>)}
+        </div>
+        <AnimatePresence mode="wait">
+          {complete?<motion.div className="atelier-finish" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}><span className="eyebrow">A ONE-OF-A-KIND ARRANGEMENT</span><h3>Made with a little <em>extra love.</em></h3><p>Five blooms, chosen and arranged by you. This one is yours.</p><button onClick={reset}>MAKE ANOTHER BOUQUET <ArrowUpRight size={14}/></button></motion.div>
+          :<div className="atelier-count">{5-blooms.length} {5-blooms.length===1?"more bloom":"more blooms"} to complete your bouquet</div>}
+        </AnimatePresence>
+      </div>
     </div>
   </section>;
 }
