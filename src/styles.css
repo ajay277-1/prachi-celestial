@@ -190,3 +190,66 @@ main{width:100%;max-width:100%;overflow-x:clip}
  .song-card{padding:24px 18px}
  .player-caption{justify-content:center;text-align:center}
 }
+
+
+/* The gift room — replaces the constellation experiment */
+.magic-experience,.magic-sky,.magic-reveal{display:none!important}
+.story-heading{max-width:900px;margin-left:auto;margin-right:auto}
+.story-intro{max-width:560px;margin:20px auto 0;color:#b9a9b8;font:13px/1.9 Arial,sans-serif;letter-spacing:.02em}
+.gift-experience{width:min(100%,940px);margin:54px auto 0;padding:clamp(18px,4vw,38px);border:1px solid rgba(220,185,145,.2);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(170,119,144,.17),transparent 56%),linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 35px 90px rgba(0,0,0,.2);overflow:hidden}
+.gift-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.5vw,22px)}
+.gift-choice{position:relative;display:flex;min-width:0;min-height:250px;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:18px 12px 17px;border:1px solid rgba(220,185,145,.18);border-radius:17px;background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.012));color:#f0e2e3;cursor:pointer;overflow:hidden;transition:border-color .35s,background .35s,box-shadow .35s}
+.gift-choice:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 68%,rgba(219,170,158,.11),transparent 55%);opacity:.7;pointer-events:none}
+.gift-choice:hover,.gift-choice.gift-opened{border-color:rgba(224,190,150,.62);background:linear-gradient(165deg,rgba(174,119,147,.16),rgba(255,255,255,.025));box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 0 35px rgba(219,170,158,.05)}
+.gift-number,.gift-label,.gift-action{position:relative;z-index:3;text-align:center}
+.gift-number{font-size:7px;letter-spacing:.21em;color:#aa98ac}
+.gift-label{font-size:8px;line-height:1.5;letter-spacing:.16em;color:#e3c6aa}
+.gift-action{display:flex;align-items:center;justify-content:center;gap:7px;font-size:7px;letter-spacing:.17em;color:#aa9caf;transition:color .3s}
+.gift-opened .gift-action{color:#f0d0ad}
+.gift-object{position:relative;display:block;width:min(100%,170px);height:145px;perspective:650px;filter:drop-shadow(0 17px 18px rgba(0,0,0,.25))}
+.gift-box{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:76%;height:73%;border-radius:4px 4px 9px 9px;background:linear-gradient(100deg,#79556f 0%,#bb8a98 24%,#e2b9aa 51%,#b77f91 78%,#704b68 100%);box-shadow:inset 0 -12px 19px rgba(44,25,43,.25),inset 0 1px 0 rgba(255,255,255,.24)}
+.gift-box:after{content:"";position:absolute;inset:0 0 auto;height:9px;background:linear-gradient(90deg,#a9788c,#f1d4bf,#a9788c);opacity:.8}
+.gift-ribbon-v{position:absolute;left:43%;top:0;bottom:0;width:15%;background:linear-gradient(90deg,#e9c9a8,#fff0d5 48%,#d8ad8c)}
+.gift-ribbon-h{position:absolute;left:0;right:0;top:44%;height:14%;background:linear-gradient(180deg,#f2d6b9,#c99a80)}
+.gift-lid{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:84%;height:28px;border-radius:5px;background:linear-gradient(100deg,#8b607c,#d1a0a6 27%,#f0cdb5 50%,#c58b9b 79%,#79536f);box-shadow:0 7px 12px rgba(0,0,0,.2);transform-origin:18% 90%;transition:transform .75s cubic-bezier(.2,.8,.15,1),top .75s,filter .6s;z-index:2}
+.gift-opened .gift-lid{top:-3px;transform:translateX(-50%) translate(-8px,-25px) rotate(-24deg);filter:brightness(1.12)}
+.gift-ribbon-top{position:absolute;left:43%;top:0;bottom:0;width:15%;background:linear-gradient(90deg,#e9c9a8,#fff0d5 48%,#d8ad8c)}
+.gift-bow{position:absolute;top:-15px;width:30px;height:19px;border:5px solid #eac8a8;border-radius:80% 15% 80% 15%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.bow-left{left:calc(50% - 26px);transform:rotate(18deg)}
+.bow-right{left:calc(50% - 3px);transform:scaleX(-1) rotate(18deg)}
+.gift-light{position:absolute;left:50%;top:30%;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:#ffe6c6;opacity:0;filter:blur(7px);box-shadow:0 0 40px 25px rgba(255,220,184,.35);transition:opacity .5s}
+.gift-opened .gift-light{opacity:.95;animation:giftGlow 2s ease-in-out infinite alternate}
+.gift-message{position:relative;max-width:710px;min-height:200px;margin:27px auto 0;padding:30px clamp(20px,5vw,52px);border-top:1px solid rgba(220,185,145,.23);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.gift-message:before,.gift-message:after{content:"";position:absolute;width:80px;height:80px;border:1px solid rgba(220,185,145,.1);border-radius:50%;pointer-events:none}
+.gift-message:before{left:-52px;top:15px;box-shadow:0 0 0 14px rgba(220,185,145,.025),0 0 0 28px rgba(220,185,145,.018)}
+.gift-message:after{right:-52px;bottom:15px;box-shadow:0 0 0 14px rgba(220,185,145,.025),0 0 0 28px rgba(220,185,145,.018)}
+.gift-message .eyebrow{font-size:8px;letter-spacing:.22em;color:#d9b889}
+.gift-message h3{font:clamp(30px,4vw,44px)/1.15 var(--serif);font-weight:400;color:#f4e8e5;margin:14px 0 10px}
+.gift-message h3 em{color:#d9b889}
+.gift-message p{max-width:610px;font:italic clamp(16px,2vw,19px)/1.8 var(--serif);color:#d7c4ce;margin:0}
+.gift-message small{margin-top:18px;font-size:8px;letter-spacing:.19em;text-transform:uppercase;color:#a995a9}
+.gift-message-prompt{min-height:165px}
+.gift-message-prompt h3{font-size:clamp(28px,3.8vw,39px)}
+@keyframes giftGlow{from{transform:translate(-50%,-50%) scale(.8);opacity:.55}to{transform:translate(-50%,-50%) scale(1.3);opacity:1}}
+@media(max-width:700px){
+ .gift-experience{margin-top:34px;padding:14px;border-radius:20px}
+ .gift-row{gap:9px}
+ .gift-choice{min-height:205px;padding:13px 6px 12px;border-radius:13px}
+ .gift-object{height:112px;width:100%}
+ .gift-lid{top:20px;height:23px}
+ .gift-box{bottom:5px;height:70%}
+ .gift-label{font-size:6.5px;letter-spacing:.1em}
+ .gift-number{font-size:6px;letter-spacing:.14em}
+ .gift-action{font-size:6px;letter-spacing:.1em;gap:4px}
+ .gift-message{min-height:190px;margin-top:15px;padding:26px 12px 12px}
+ .gift-message p{font-size:16px}
+ .gift-message small{font-size:7px}
+}
+@media(max-width:380px){
+ .gift-choice{min-height:190px;padding-left:4px;padding-right:4px}
+ .gift-object{height:100px}
+ .gift-label{font-size:6px}
+ .gift-number{font-size:5.5px}
+ .gift-action{font-size:5.5px}
+}
+@media(prefers-reduced-motion:reduce){.gift-lid,.gift-light{transition:none;animation:none!important}}
