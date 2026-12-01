@@ -95,6 +95,21 @@ function FlowerArt({type,size=72}) {
   </svg>;
 }
 
+function FlowerGlyph({type,x,y,index}) {
+  const petals=type==="daisy"?10:type==="rose"?9:0;
+  return <g transform={"translate("+x+" "+y+")"}>
+    <g className="atelier-flower" style={{"--flower-index":index}}>
+      {type==="tulip"?<>
+        <path d="M0 31 C-20 16 -22 -8 -10 -29 C-6 -17 -2 -23 0 -42 C4 -23 8 -18 12 -29 C25 -6 19 17 0 31Z" fill="url(#atelierTulip)" stroke="#e3b2b0" strokeWidth="1.2"/>
+        <path d="M0 27 C-3 9 -2 -16 0 -37 C4 -12 7 12 0 27Z" fill="#ffe3d8" opacity=".42"/>
+      </>:<>
+        {Array.from({length:petals},(_,i)=><ellipse key={i} cx="0" cy={type==="rose"?-20:-23} rx={type==="rose"?11:7.5} ry={type==="rose"?20:16} transform={"rotate("+(i*360/petals)+" 0 0)"} fill={type==="rose"?"url(#atelierRose)":"url(#atelierDaisy)"} stroke={type==="rose"?"#e9b9bd":"#f0d9d2"} strokeWidth=".8"/>)}
+        {type==="rose"?<><circle r="13" fill="#bd7b8d"/><path d="M0 -10 C13 -8 13 5 4 9 C-5 14 -13 6 -8 -2 C-4 -8 6 -5 6 1 C6 5 1 7 -3 3" fill="none" stroke="#f5c4c5" strokeWidth="4.5" strokeLinecap="round"/></>:<circle r="9" fill="url(#atelierHeart)" stroke="#f3d89d" strokeWidth="1"/>}
+      </>}
+    </g>
+  </g>;
+}
+
 function Story() {
   const [blooms,setBlooms]=useState([]);
   const [complete,setComplete]=useState(false);
@@ -103,7 +118,8 @@ function Story() {
     {id:"daisy",name:"Morning daisy",note:"Bright & carefree"},
     {id:"tulip",name:"Blush tulip",note:"A fresh beginning"}
   ];
-  const positions=[{x:50,y:22},{x:33,y:32},{x:67,y:30},{x:20,y:42},{x:80,y:41}];
+  // All flower heads, stems, leaves and vase share this exact SVG coordinate system.
+  const positions=[{x:200,y:75},{x:130,y:108},{x:270,y:108},{x:78,y:142},{x:322,y:142}];
   const addFlower=(type)=>{
     if(complete||blooms.length>=5)return;
     const next=[...blooms,type];
@@ -123,15 +139,36 @@ function Story() {
       <div className="atelier-stage">
         <div className="atelier-glow"/>
         <div className="atelier-sheen"/>
-        <svg className="bouquet-stems" viewBox="0 0 400 330" role="img" aria-label="Your growing bouquet">
-          <defs><linearGradient id="stemGreen" x1="0" x2="1"><stop offset="0" stopColor="#526d5a"/><stop offset=".5" stopColor="#9bb08a"/><stop offset="1" stopColor="#405c4b"/></linearGradient><linearGradient id="vaseGlass" x1="0" x2="1"><stop offset="0" stopColor="#90728c" stopOpacity=".45"/><stop offset=".48" stopColor="#e2bbc5" stopOpacity=".27"/><stop offset="1" stopColor="#80647d" stopOpacity=".58"/></linearGradient></defs>
-          {blooms.map((type,i)=>{const p=positions[i];const midX=200+(p.x-50)*.72;const tipX=p.x*4;const tipY=p.y*3.3+80;return <g key={"stem-"+i}><path d={"M200 246 Q"+midX+" 204 "+tipX+" "+tipY} fill="none" stroke="url(#stemGreen)" strokeWidth="4" strokeLinecap="round"/><path d={"M"+(midX-2)+" 207 q-27 -24 -34 -4 q17 21 34 4"} fill="#708e72" opacity=".83"/><path d={"M"+(midX+3)+" 226 q23 -29 36 -12 q-12 23 -36 12"} fill="#8da27d" opacity=".8"/></g>})}
-          <path d="M142 231 Q200 246 258 231 L247 293 Q200 317 153 293Z" fill="url(#vaseGlass)" stroke="#d6b5bf" strokeOpacity=".65" strokeWidth="1.3"/>
+        <svg className="bouquet-scene" viewBox="0 0 400 330" role="img" aria-label="Your bouquet of selected flowers">
+          <defs>
+            <linearGradient id="atelierStem" x1="0" x2="1"><stop offset="0" stopColor="#526d5a"/><stop offset=".5" stopColor="#a6bb91"/><stop offset="1" stopColor="#405c4b"/></linearGradient>
+            <linearGradient id="atelierLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#b1c29a"/><stop offset=".55" stopColor="#789774"/><stop offset="1" stopColor="#49684f"/></linearGradient>
+            <linearGradient id="atelierVase" x1="0" x2="1"><stop offset="0" stopColor="#90728c" stopOpacity=".45"/><stop offset=".48" stopColor="#e2bbc5" stopOpacity=".27"/><stop offset="1" stopColor="#80647d" stopOpacity=".58"/></linearGradient>
+            <radialGradient id="atelierRose" cx="35%" cy="28%"><stop offset="0" stopColor="#f7c5c7"/><stop offset="1" stopColor="#a96a83"/></radialGradient>
+            <radialGradient id="atelierDaisy" cx="35%" cy="28%"><stop offset="0" stopColor="#fff4e6"/><stop offset="1" stopColor="#d8aeb5"/></radialGradient>
+            <radialGradient id="atelierTulip" cx="35%" cy="28%"><stop offset="0" stopColor="#f9d5cf"/><stop offset="1" stopColor="#bd7c91"/></radialGradient>
+            <radialGradient id="atelierHeart" cx="35%" cy="30%"><stop offset="0" stopColor="#ffe5ae"/><stop offset="1" stopColor="#bd805d"/></radialGradient>
+          </defs>
+          {blooms.map((type,i)=>{
+            const p=positions[i];
+            const dx=p.x-200;
+            const c1x=200+dx*.14;
+            const c2x=p.x-dx*.12;
+            const endY=p.y+28;
+            const leafX=200+dx*.38;
+            const leafY=202+(p.y-75)*.18;
+            return <g key={"stem-"+i} className="stem-group">
+              <path d={"M200 250 C"+c1x+" 210 "+c2x+" "+(p.y+76)+" "+p.x+" "+endY} fill="none" stroke="url(#atelierStem)" strokeWidth="4.2" strokeLinecap="round"/>
+              <path d={"M"+leafX+" "+leafY+" C"+(leafX-23)+" "+(leafY-26)+" "+(leafX-43)+" "+(leafY-15)+" "+(leafX-36)+" "+(leafY+2)+" C"+(leafX-24)+" "+(leafY+12)+" "+(leafX-10)+" "+(leafY+8)+" "+leafX+" "+leafY} fill="url(#atelierLeaf)" stroke="#b5c59f" strokeOpacity=".3" strokeWidth="1"/>
+              <path d={"M"+(leafX+4)+" "+(leafY+16)+" C"+(leafX+25)+" "+(leafY-9)+" "+(leafX+43)+" "+(leafY-2)+" "+(leafX+36)+" "+(leafY+14)+" C"+(leafX+25)+" "+(leafY+28)+" "+(leafX+11)+" "+(leafY+25)+" "+(leafX+4)+" "+(leafY+16)} fill="url(#atelierLeaf)" stroke="#b5c59f" strokeOpacity=".3" strokeWidth="1"/>
+            </g>;
+          })}
+          <path d="M142 231 Q200 246 258 231 L247 293 Q200 317 153 293Z" fill="url(#atelierVase)" stroke="#d6b5bf" strokeOpacity=".65" strokeWidth="1.3"/>
           <path d="M142 231 Q200 244 258 231" fill="none" stroke="#f4d8db" strokeOpacity=".72" strokeWidth="3"/>
           <path d="M160 248 Q165 283 184 294" fill="none" stroke="#fff" strokeOpacity=".18" strokeWidth="4" strokeLinecap="round"/>
           <path d="M151 298 Q200 315 249 298" fill="none" stroke="#f2d6d5" strokeOpacity=".38"/>
+          {blooms.map((type,i)=><FlowerGlyph key={"head-"+i} type={type} x={positions[i].x} y={positions[i].y} index={i}/>)}
         </svg>
-        {blooms.map((type,i)=>{const p=positions[i];return <div key={"bloom-"+i} className="bouquet-anchor" style={{left:p.x+"%",top:p.y+"%"}}><motion.div className={"bouquet-bloom bloom-"+type} initial={{opacity:0,scale:.1,rotate:-35,y:24}} animate={{opacity:1,scale:1,rotate:0,y:0}} transition={{type:"spring",stiffness:175,damping:13,delay:.04}}><FlowerArt type={type} size={82}/></motion.div></div>})}
         {blooms.length===0&&<div className="atelier-empty"><div className="empty-vase"><Flower2 size={34}/></div><span>YOUR CANVAS IS WAITING</span><small>Choose your first bloom below</small></div>}
         {complete&&<div className="atelier-confetti" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{"--i":i,left:(i*5.3+4)+"%",top:((i*29)%78+3)+"%"}}/>)}</div>}
       </div>
