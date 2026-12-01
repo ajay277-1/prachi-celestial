@@ -299,8 +299,8 @@ function CreativeKeepsakes() {
       <div className="clip-modal-inner">
         <div className="clip-modal-top"><span>PRACHI · A LITTLE VIDEO EDIT</span><button className="clip-close" type="button" onClick={closeVideo} aria-label="Close video"><X size={18}/></button></div>
         <div className="clip-video-shell">
-          <video ref={videoRef} className="clip-video" src={base+"media/prachi-birthday-film.mp4"} controls playsInline preload="metadata" poster={poster} onError={()=>setMediaError(true)} onCanPlay={()=>setMediaError(false)}>Your browser does not support video playback.</video>
-          {mediaError&&<div className="clip-media-error"><Play size={24}/><b>Video file not found yet</b><span>Upload your edited video to <strong>public/media/prachi-birthday-film.mp4</strong> in the GitHub repo. This cover and player are already ready for it.</span></div>}
+          <video ref={videoRef} className="clip-video" src="https://raw.githubusercontent.com/ajay277-1/prachi-celestial/main/prachi-birthday-film.mp4" controls playsInline preload="metadata" poster={poster} onError={()=>setMediaError(true)} onCanPlay={()=>setMediaError(false)}>Your browser does not support video playback.</video>
+          {mediaError&&<div className="clip-media-error"><Play size={24}/><b>Video file not found yet</b><span>The video file is in the wrong place. It should be uploaded inside the public/media folder as pra​chi-birthday-film.mp4.</span></div>}
         </div>
         {playbackBlocked&&!mediaError&&<p className="clip-play-hint">Tap the play button below to start the video. Sound is on.</p>}
         <span className="clip-modal-foot">VERTICAL VIDEO · SOUND INCLUDED</span>
